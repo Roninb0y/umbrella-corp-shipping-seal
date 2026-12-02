@@ -407,14 +407,18 @@
     <aside>
       <div>
         <div class="section-title">1. 版式与实物尺寸 Layout</div>
-        <div class="btn-group">
-          <button class="seg-btn active" data-layout="vertical">
-            竖版连体封口贴
-            <small>100 × 220 mm · 顶盖+前折</small>
+        <div class="btn-group three">
+          <button class="seg-btn active" data-layout="single">
+            单张标准面单（无折线 · 直接平贴）
+            <small>100 × 150 mm · 标准一联快递面单尺寸</small>
+          </button>
+          <button class="seg-btn" data-layout="vertical">
+            竖版连体封口贴（带 90° 弯折舌片）
+            <small>100 × 220 mm · 顶盖面单 + 正面折页封签</small>
           </button>
           <button class="seg-btn" data-layout="horizontal">
             横版跨缝封箱贴
-            <small>220 × 85 mm · 居中跨箱缝</small>
+            <small>220 × 85 mm · 居中跨箱缝贴合</small>
           </button>
         </div>
       </div>
@@ -647,7 +651,7 @@
     };
 
     const state = {
-      layout: "vertical",
+      layout: "single",
       color: "corporate",
       preset: "nest",
       view: "flat",
@@ -1100,8 +1104,126 @@
 </svg>`;
     }
 
+    function buildSingleSvg(d, isThermal, idSuffix = "") {
+      const ink = "#111317";
+      const red = isThermal ? "#111317" : "#C8102E";
+      const softRedBg = isThermal ? "#EFEFEF" : "#FDF2F4";
+      const darkPanel = "#121418";
+      const muted = "#4E5563";
+      const paper = "#FFFFFF";
+
+      const barcodeMain = generateBarcodeRects(d.tracking, 24, 132, 352, 52, ink);
+      const barcodeMini = generateBarcodeRects(d.sealId, 258, 545, 116, 20, ink);
+      const qr = generateQrMatrix(`${d.tracking}|${d.sealId}|${d.routing}`, 293, 380, 84, ink);
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="150mm" viewBox="0 0 400 600">
+  <defs>
+    <clipPath id="dieCutS${idSuffix}">
+      <rect x="4" y="4" width="392" height="592" rx="12" ry="12"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#dieCutS${idSuffix})">
+    <rect x="0" y="0" width="400" height="600" fill="${paper}"/>
+
+    <!-- 1. HEADER BAR -->
+    <rect x="12" y="12" width="376" height="54" fill="${darkPanel}"/>
+    <rect x="12" y="62" width="376" height="4" fill="${red}"/>
+    ${umbrellaLogoGroup(41, 37, 0.20, isThermal ? "#FFFFFF" : "#C8102E", isThermal ? "#121418" : "#FFFFFF", "#121418", 5)}
+    <text x="68" y="33" font-family="'Arial Black', Arial, sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.8" fill="#FFFFFF">UMBRELLA LOGISTICS</text>
+    <text x="68" y="49" font-family="'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="600" letter-spacing="0.4" fill="#D2D6DF">保护伞生物冷链特快 · BIO-COURIER</text>
+    <rect x="276" y="24" width="104" height="24" rx="2" fill="${isThermal ? '#FFFFFF' : red}"/>
+    <text x="328" y="39.5" text-anchor="middle" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9" font-weight="800" fill="${isThermal ? '#121418' : '#FFFFFF'}">${escapeXml(d.tier)}</text>
+
+    <!-- 2. ROUTING CODE -->
+    <rect x="12" y="66" width="376" height="56" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <text x="20" y="80" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="${muted}">SORTING / ROUTING CODE · 区域分拣三段码</text>
+    <text x="380" y="80" text-anchor="end" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="${red}">PRIORITY EXPRESS</text>
+    <text x="200" y="112" text-anchor="middle" font-family="'Arial Black', Consolas, monospace" font-size="26.5" font-weight="900" letter-spacing="1.6" fill="${ink}">${escapeXml(d.routing)}</text>
+
+    <!-- 3. PRIMARY BARCODE -->
+    <rect x="12" y="122" width="376" height="86" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    ${barcodeMain}
+    <text x="200" y="197" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="${ink}">${escapeXml(d.tracking)}</text>
+    <text x="200" y="205.5" text-anchor="middle" font-family="Consolas, monospace" font-size="6.8" fill="${muted}">${escapeXml(d.routeSub || "UMBRELLA GLOBAL BIO-LOGISTICS NETWORK")}</text>
+
+    <!-- 4. CONSIGNEE (收) -->
+    <rect x="12" y="208" width="376" height="84" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <rect x="20" y="218" width="28" height="28" rx="3" fill="${ink}"/>
+    <text x="34" y="237" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">收</text>
+    <text x="34" y="260" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="${muted}">TO</text>
+    <line x1="56" y1="208" x2="56" y2="292" stroke="${ink}" stroke-width="1"/>
+    <text x="64" y="229" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="11.5" font-weight="800" fill="${ink}">${escapeXml(d.toName)}</text>
+    <text x="64" y="248" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.8" font-weight="600" fill="#232730">${escapeXml(d.toAddr.slice(0, 27))}</text>
+    <text x="64" y="264" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.8" font-weight="600" fill="#232730">${escapeXml(d.toAddr.slice(27))}</text>
+    <rect x="64" y="271" width="314" height="15" rx="2" fill="${softRedBg}"/>
+    <text x="70" y="281.5" font-family="Consolas, 'Microsoft YaHei', monospace" font-size="8" font-weight="700" fill="${red}">须核验 5 级门禁生物识别码签收 · BIOMETRIC CLEARANCE REQUIRED</text>
+
+    <!-- 5. CONSIGNOR (寄) -->
+    <rect x="12" y="292" width="376" height="64" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <rect x="20" y="301" width="28" height="28" rx="3" fill="none" stroke="${ink}" stroke-width="1.8"/>
+    <text x="34" y="320" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="14" font-weight="800" fill="${ink}">寄</text>
+    <text x="34" y="343" text-anchor="middle" font-family="Consolas, monospace" font-size="7.8" font-weight="700" fill="${muted}">FROM</text>
+    <line x1="56" y1="292" x2="56" y2="356" stroke="${ink}" stroke-width="1"/>
+    <text x="64" y="310" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="10.2" font-weight="700" fill="${ink}">${escapeXml(d.fromName)}</text>
+    <text x="64" y="328" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.2" fill="#323846">${escapeXml(d.fromAddr)}</text>
+    <text x="64" y="346" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="${muted}">DISPATCH: ${escapeXml(d.date)}   |   HUB: RACCOON-ARKLAY</text>
+
+    <!-- 6. BIO SPECS + ICONS + QR -->
+    <rect x="12" y="356" width="376" height="114" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <line x1="282" y1="356" x2="282" y2="470" stroke="${ink}" stroke-width="1.2"/>
+    <line x1="12" y1="395" x2="282" y2="395" stroke="${ink}" stroke-width="1"/>
+    <line x1="150" y1="356" x2="150" y2="395" stroke="${ink}" stroke-width="1"/>
+    <line x1="12" y1="432" x2="282" y2="432" stroke="${ink}" stroke-width="1"/>
+
+    <text x="19" y="369" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="${muted}">温控要求 TEMP</text>
+    <text x="19" y="387" font-family="'Microsoft YaHei', Consolas, sans-serif" font-size="10" font-weight="800" fill="${ink}">${escapeXml(d.temp)}</text>
+    <text x="157" y="369" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="${muted}">安全等级 CONTAINMENT</text>
+    <text x="157" y="387" font-family="'Arial Black', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="800" fill="${red}">${escapeXml(d.bsl)}</text>
+
+    <text x="19" y="408" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="${muted}">托寄物 DECLARED CONTENTS  ·  WT: ${escapeXml(d.weight)}</text>
+    <text x="19" y="425" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="8.8" font-weight="700" fill="${ink}">${escapeXml(d.contents)}</text>
+
+    ${handlingIconsRow(19, 437, ink, red, "S" + idSuffix)}
+    <text x="158" y="448" font-family="'Microsoft YaHei', sans-serif" font-size="7.8" font-weight="700" fill="${ink}">生物样本 · 严禁倒置</text>
+    <text x="158" y="460" font-family="Consolas, monospace" font-size="6.9" fill="${muted}">BIO-HAZARD / KEEP FROZEN</text>
+
+    <text x="335" y="372" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" font-weight="700" fill="${ink}">U-NET 溯源核验</text>
+    ${qr}
+
+    <!-- 7. SIGN-OFF & U.S.S. STAMP -->
+    <rect x="12" y="470" width="376" height="58" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <text x="20" y="487" font-family="'Microsoft YaHei', sans-serif" font-size="8.3" font-weight="700" fill="${ink}">签收 / 护送员交接签名 (Custody): ____________</text>
+    <text x="20" y="504" font-family="'Microsoft YaHei', sans-serif" font-size="8" fill="${muted}">封装查验: [  ] 完好无损  [  ] 破损 (启动红皇后隔离)</text>
+    <text x="20" y="520" font-family="Consolas, monospace" font-size="7.3" fill="${muted}">EMERGENCY: 0-800-UMBRELLA · REF: ARKLAY-98</text>
+
+    <g transform="translate(324, 499) rotate(-10)">
+      <rect x="-54" y="-17" width="108" height="34" rx="3" fill="${paper}" fill-opacity="0.92" stroke="${red}" stroke-width="2"/>
+      <rect x="-50" y="-13" width="100" height="26" rx="2" fill="none" stroke="${red}" stroke-width="0.9"/>
+      <text x="0" y="-1" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="8" font-weight="900" letter-spacing="0.5" fill="${red}">${escapeXml(d.stamp)}</text>
+      <text x="0" y="10" text-anchor="middle" font-family="Consolas, monospace" font-size="6.6" font-weight="700" fill="${red}">${escapeXml(d.date.slice(0, 10))} · CLEARANCE OK</text>
+    </g>
+
+    <!-- 8. FLAT CORPORATE UMBRELLA FOOTER STRIP (NO FOLD) -->
+    <rect x="12" y="532" width="376" height="56" fill="${darkPanel}"/>
+    <rect x="12" y="532" width="376" height="3.5" fill="${red}"/>
+    ${umbrellaLogoGroup(42, 561, 0.19, isThermal ? "#FFFFFF" : "#C8102E", isThermal ? "#121418" : "#FFFFFF", "#121418", 5)}
+    <text x="68" y="553" font-family="'Arial Black', Arial, sans-serif" font-size="11.2" font-weight="900" letter-spacing="0.9" fill="#FFFFFF">UMBRELLA CORPORATION</text>
+    <text x="68" y="566.5" font-family="Consolas, serif" font-size="7.4" font-weight="700" letter-spacing="1.2" fill="${isThermal ? '#CCCCCC' : '#FF7B8E'}">OUR BUSINESS IS LIFE ITSELF.</text>
+    <text x="68" y="579.5" font-family="'Microsoft YaHei', sans-serif" font-size="7.4" fill="#B8C0CF">保护伞生物安保物流单 · 非授权严禁私拆</text>
+
+    <rect x="252" y="541" width="128" height="39" rx="2" fill="${paper}"/>
+    ${barcodeMini}
+    <text x="316" y="575" text-anchor="middle" font-family="Consolas, monospace" font-size="7.4" font-weight="700" fill="${ink}">${escapeXml(d.sealId)}</text>
+  </g>
+
+  <rect x="4" y="4" width="392" height="592" rx="12" ry="12" fill="none" stroke="#CBD2DF" stroke-width="1"/>
+</svg>`;
+    }
+
     function getCurrentSvg(idSuffix = "") {
       const isThermal = state.color === "thermal";
+      if (state.layout === "single") return buildSingleSvg(state.data, isThermal, idSuffix);
       return state.layout === "vertical"
         ? buildVerticalSvg(state.data, isThermal, idSuffix)
         : buildHorizontalSvg(state.data, isThermal, idSuffix);
@@ -1122,7 +1244,14 @@
 
       shell.innerHTML = svgStr;
       const svgEl = shell.querySelector("svg");
-      if (state.layout === "vertical") {
+      if (state.layout === "single") {
+        svgEl.style.width = "400px";
+        svgEl.style.height = "600px";
+        document.documentElement.style.setProperty("--print-w", "100mm");
+        document.documentElement.style.setProperty("--print-h", "150mm");
+        document.getElementById("metaDim").textContent = "100 × 150 mm";
+        document.getElementById("metaSeam").textContent = "单张平贴标准面单（无弯折线）";
+      } else if (state.layout === "vertical") {
         svgEl.style.width = "400px";
         svgEl.style.height = "880px";
         document.documentElement.style.setProperty("--print-w", "100mm");
@@ -1138,10 +1267,30 @@
         document.getElementById("metaSeam").textContent = "X = 110 mm (居中跨缝)";
       }
 
-      // Always keep 3D mockup synced using the vertical fold-over version
+      // Keep 3D mockup synced: flat single-sheet vs 90-degree folded wrap-around
       const isThermal = state.color === "thermal";
-      document.getElementById("mockupTop").innerHTML = buildVerticalSvg(state.data, isThermal, "_m1");
-      document.getElementById("mockupFront").innerHTML = buildVerticalSvg(state.data, isThermal, "_m2");
+      const mockupTop = document.getElementById("mockupTop");
+      const mockupFront = document.getElementById("mockupFront");
+      const mockupCaption = document.querySelector(".mockup-caption");
+      const boxTop = document.querySelector(".box-top");
+      if (state.layout === "single") {
+        boxTop.style.alignItems = "center";
+        mockupTop.style.width = "184px";
+        mockupTop.style.height = "276px";
+        mockupTop.innerHTML = buildSingleSvg(state.data, isThermal, "_m1");
+        const mSvg = mockupTop.querySelector("svg");
+        if (mSvg) { mSvg.style.width = "184px"; mSvg.style.height = "276px"; }
+        mockupFront.style.display = "none";
+        if (mockupCaption) mockupCaption.textContent = "3D 实物贴箱示意（单张标准面单 100×150mm）：无需弯折，直接平贴在纸箱顶盖或礼盒正面，适配标准 100×150mm 快递热敏纸与不干胶。";
+      } else {
+        boxTop.style.alignItems = "flex-end";
+        mockupTop.style.width = "210px";
+        mockupTop.style.height = "294px";
+        mockupTop.innerHTML = buildVerticalSvg(state.data, isThermal, "_m1");
+        mockupFront.style.display = "block";
+        mockupFront.innerHTML = buildVerticalSvg(state.data, isThermal, "_m2");
+        if (mockupCaption) mockupCaption.textContent = "3D 实物贴箱示意（竖版 100×220mm 连体封口贴）：上方快递面单平贴于箱顶，中间红黑警示折线对准纸箱前端盖缝弯折 90°，保护伞防拆封口舌片锁死正面开合处。";
+      }
 
       if (state.view === "flat") {
         shell.style.display = "block";
@@ -1215,8 +1364,9 @@
 
     document.getElementById("btnDownloadPng").addEventListener("click", () => {
       const svgStr = getCurrentSvg("");
-      const w = state.layout === "vertical" ? 1181 : 2598;
-      const h = state.layout === "vertical" ? 2598 : 1004;
+      const dims = state.layout === "single" ? [1181, 1772] : state.layout === "vertical" ? [1181, 2598] : [2598, 1004];
+      const w = dims[0];
+      const h = dims[1];
       const canvas = document.createElement("canvas");
       canvas.width = w;
       canvas.height = h;

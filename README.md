@@ -20,15 +20,20 @@
 
 <table>
   <tr>
-    <td align="center" width="42%">
-      <img src="./assets/umbrella-seal-vertical.svg" alt="Umbrella Corp Vertical Shipping Label & Tamper-Evident Seal (100x220mm)" width="280" />
+    <td align="center" width="33%">
+      <img src="./assets/umbrella-seal-single.svg" alt="Umbrella Corp Single-Sheet Standard Shipping Label (100x150mm)" width="250" />
       <br />
-      <sub><b>竖版连体折页款 (100 × 220 mm)</b><br/>箱顶主面单 + 90° 弯折正面防拆封口舌片</sub>
+      <sub><b>单张标准面单 (100 × 150 mm)</b><br/>无折线平贴 · 适配标准热敏一联单</sub>
     </td>
-    <td align="center" width="58%">
+    <td align="center" width="33%">
+      <img src="./assets/umbrella-seal-vertical.svg" alt="Umbrella Corp Vertical Shipping Label & Tamper-Evident Seal (100x220mm)" width="250" />
+      <br />
+      <sub><b>竖版连体折页款 (100 × 220 mm)</b><br/>箱顶面单 + 90° 弯折正面防拆舌片</sub>
+    </td>
+    <td align="center" width="34%">
       <img src="./assets/umbrella-seal-horizontal.svg" alt="Umbrella Corp Horizontal Box Seam Seal (220x85mm)" width="100%" />
       <br />
-      <sub><b>横版跨缝封箱款 (220 × 85 mm)</b><br/>正中八边形保护伞徽标跨箱缝贴合 · 开箱即毁</sub>
+      <sub><b>横版跨缝封箱款 (220 × 85 mm)</b><br/>正中八边形保护伞徽标跨箱缝贴合</sub>
     </td>
   </tr>
 </table>
@@ -78,6 +83,7 @@
 umbrella-corp-shipping-seal/
 ├── index.html                        # 完整交互式设计与导出工坊（支持 GitHub Pages）
 ├── assets/
+│   ├── umbrella-seal-single.svg      # 单张标准平贴面单矢量源文件 (100×150mm，无折线)
 │   ├── umbrella-seal-vertical.svg    # 竖版连体封口贴矢量源文件 (100×220mm)
 │   └── umbrella-seal-horizontal.svg  # 横版跨缝封箱贴矢量源文件 (220×85mm)
 ├── README.md
