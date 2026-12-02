@@ -277,6 +277,12 @@
       background: rgba(0,0,0,0.45);
       box-shadow: 0 1px 0 rgba(255,255,255,0.06);
     }
+    .box-top.seam-vertical::before {
+      top: 0; bottom: 0; left: 50%; right: auto;
+      width: 3px; height: auto;
+      background: rgba(0,0,0,0.62);
+      box-shadow: 1px 0 0 rgba(255,255,255,0.08);
+    }
     .box-top-label {
       width: 210px;
       height: 294px;
@@ -1267,13 +1273,14 @@
         document.getElementById("metaSeam").textContent = "X = 110 mm (居中跨缝)";
       }
 
-      // Keep 3D mockup synced: flat single-sheet vs 90-degree folded wrap-around
+      // Keep 3D mockup synced for all 3 layouts: single flat, vertical 90-deg fold, horizontal center-seam straddle
       const isThermal = state.color === "thermal";
       const mockupTop = document.getElementById("mockupTop");
       const mockupFront = document.getElementById("mockupFront");
       const mockupCaption = document.querySelector(".mockup-caption");
       const boxTop = document.querySelector(".box-top");
       if (state.layout === "single") {
+        boxTop.classList.remove("seam-vertical");
         boxTop.style.alignItems = "center";
         mockupTop.style.width = "184px";
         mockupTop.style.height = "276px";
@@ -1282,11 +1289,24 @@
         if (mSvg) { mSvg.style.width = "184px"; mSvg.style.height = "276px"; }
         mockupFront.style.display = "none";
         if (mockupCaption) mockupCaption.textContent = "3D 实物贴箱示意（单张标准面单 100×150mm）：无需弯折，直接平贴在纸箱顶盖或礼盒正面，适配标准 100×150mm 快递热敏纸与不干胶。";
+      } else if (state.layout === "horizontal") {
+        boxTop.classList.add("seam-vertical");
+        boxTop.style.alignItems = "center";
+        mockupTop.style.width = "336px";
+        mockupTop.style.height = "130px";
+        mockupTop.innerHTML = buildHorizontalSvg(state.data, isThermal, "_m1");
+        const mSvg = mockupTop.querySelector("svg");
+        if (mSvg) { mSvg.style.width = "336px"; mSvg.style.height = "130px"; }
+        mockupFront.style.display = "none";
+        if (mockupCaption) mockupCaption.textContent = "3D 实物贴箱示意（横版跨缝封箱贴 220×85mm）：横向居中跨贴于纸箱顶盖对开中缝，正中保护伞徽标与上下易撕锯齿锁死箱缝，一刀划开即毁。";
       } else {
+        boxTop.classList.remove("seam-vertical");
         boxTop.style.alignItems = "flex-end";
         mockupTop.style.width = "210px";
         mockupTop.style.height = "294px";
         mockupTop.innerHTML = buildVerticalSvg(state.data, isThermal, "_m1");
+        const mSvg = mockupTop.querySelector("svg");
+        if (mSvg) { mSvg.style.width = "210px"; mSvg.style.height = "462px"; }
         mockupFront.style.display = "block";
         mockupFront.innerHTML = buildVerticalSvg(state.data, isThermal, "_m2");
         if (mockupCaption) mockupCaption.textContent = "3D 实物贴箱示意（竖版 100×220mm 连体封口贴）：上方快递面单平贴于箱顶，中间红黑警示折线对准纸箱前端盖缝弯折 90°，保护伞防拆封口舌片锁死正面开合处。";
