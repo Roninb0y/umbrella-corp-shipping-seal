@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="220mm" viewBox="0 0 400 880">
+  <defs>
+    <pattern id="hazardV" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="16" fill="#C8102E"/>
+      <rect x="8" width="8" height="16" fill="#121418"/>
+    </pattern>
+    <pattern id="voidWatermarkV" width="120" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <text x="4" y="18" font-family="Consolas, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#F3D8DD">VOID IF BROKEN · 拆封即毁</text>
+    </pattern>
+    <clipPath id="dieCutV">
+      <path d="M 16,4 H 384 Q 396,4 396,16 V 560 L 386,568 L 396,576 V 584 L 386,592 L 396,600 V 864 Q 396,876 384,876 H 16 Q 4,876 4,864 V 600 L 14,592 L 4,584 V 576 L 14,568 L 4,560 V 16 Q 4,4 16,4 Z"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#dieCutV)">
+    <rect x="0" y="0" width="400" height="880" fill="#FFFFFF"/>
+
+    <!-- 1. HEADER BAR -->
+    <rect x="12" y="12" width="376" height="54" fill="#121418"/>
+    <rect x="12" y="62" width="376" height="4" fill="#C8102E"/>
+    
+      <g transform="translate(41, 37) scale(0.2)">
+        <path d="M0,0 L-38.27,-92.39 Q0,-80 38.27,-92.39 Z" fill="#C8102E" stroke="#121418" stroke-width="5" stroke-linejoin="miter"/>
+        <path d="M0,0 L38.27,-92.39 Q56.57,-56.57 92.39,-38.27 Z" fill="#FFFFFF" stroke="#121418" stroke-width="5" stroke-linejoin="miter"/>
+        <path d="M0,0 L92.39,-38.27 Q80,0 92.39,38.27 Z" fill="#C8102E" stroke="#121418" stroke-width="5" stroke-linejoin="miter"/>
+        <path d="M0,0 L92.39,38.27 Q56.57,56.57 38.27,92.39 Z" fill="#FFFFFF" stroke="#121418" stroke-width="5" stroke-linejoin="miter"/>
+        <path d="M0,0 L38.27,92.39 Q0,80 -38.27,92.39 Z" fill="#C8102E" stroke="#121418" stroke-width="5" stroke-linejoin="miter"/>
+        <path d="M0,0 L-38.27,92.39 Q-56.57,56.57 -92.39,38.27 Z" fill="#FFFFFF" stroke="#121418" stroke-width="5" stroke-linejoin="miter"/>
+        <path d="M0,0 L-92.39,38.27 Q-80,0 -92.39,-38.27 Z" fill="#C8102E" stroke="#121418" stroke-width="5" stroke-linejoin="miter"/>
+        <path d="M0,0 L-92.39,-38.27 Q-56.57,-56.57 -38.27,-92.39 Z" fill="#FFFFFF" stroke="#121418" stroke-width="5" stroke-linejoin="miter"/>
+        <circle cx="0" cy="0" r="6.5" fill="#121418"/>
+      </g>
+    <text x="68" y="33" font-family="'Arial Black', Arial, sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.8" fill="#FFFFFF">UMBRELLA LOGISTICS</text>
+    <text x="68" y="49" font-family="'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="600" letter-spacing="0.4" fill="#D2D6DF">保护伞生物冷链特快 · BIO-COURIER</text>
+    <rect x="276" y="24" width="104" height="24" rx="2" fill="#C8102E"/>
+    <text x="328" y="39.5" text-anchor="middle" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9" font-weight="800" fill="#FFFFFF">BIO-COLD · S级绝密</text>
+
+    <!-- 2. ROUTING CODE -->
+    <rect x="12" y="66" width="376" height="56" fill="#FFFFFF" stroke="#111317" stroke-width="1.5"/>
+    <text x="20" y="80" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#4E5563">SORTING / ROUTING CODE · 区域分拣三段码</text>
+    <text x="380" y="80" text-anchor="end" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#C8102E">PRIORITY EXPRESS</text>
+    <text x="200" y="112" text-anchor="middle" font-family="'Arial Black', Consolas, monospace" font-size="26.5" font-weight="900" letter-spacing="1.6" fill="#111317">RC-098  NEST-B4  014</text>
+
+    <!-- 3. PRIMARY BARCODE -->
+    <rect x="12" y="122" width="376" height="90" fill="#FFFFFF" stroke="#111317" stroke-width="1.5"/>
+    <rect x="24.00" y="134" width="3.17" height="54" fill="#111317"/><rect x="28.76" y="134" width="1.59" height="54" fill="#111317"/><rect x="36.68" y="134" width="1.59" height="54" fill="#111317"/><rect x="41.44" y="134" width="4.76" height="54" fill="#111317"/><rect x="49.37" y="134" width="1.59" height="54" fill="#111317"/><rect x="52.54" y="134" width="3.17" height="54" fill="#111317"/><rect x="58.88" y="134" width="1.59" height="54" fill="#111317"/><rect x="62.05" y="134" width="3.17" height="54" fill="#111317"/><rect x="68.40" y="134" width="4.76" height="54" fill="#111317"/><rect x="76.32" y="134" width="1.59" height="54" fill="#111317"/><rect x="82.67" y="134" width="3.17" height="54" fill="#111317"/><rect x="89.01" y="134" width="1.59" height="54" fill="#111317"/><rect x="93.77" y="134" width="4.76" height="54" fill="#111317"/><rect x="100.11" y="134" width="1.59" height="54" fill="#111317"/><rect x="104.86" y="134" width="3.17" height="54" fill="#111317"/><rect x="111.21" y="134" width="1.59" height="54" fill="#111317"/><rect x="117.55" y="134" width="1.59" height="54" fill="#111317"/><rect x="122.31" y="134" width="3.17" height="54" fill="#111317"/><rect x="128.65" y="134" width="1.59" height="54" fill="#111317"/><rect x="133.41" y="134" width="3.17" height="54" fill="#111317"/><rect x="139.75" y="134" width="4.76" height="54" fill="#111317"/><rect x="146.09" y="134" width="4.76" height="54" fill="#111317"/><rect x="152.43" y="134" width="3.17" height="54" fill="#111317"/><rect x="158.77" y="134" width="1.59" height="54" fill="#111317"/><rect x="163.53" y="134" width="1.59" height="54" fill="#111317"/><rect x="168.29" y="134" width="1.59" height="54" fill="#111317"/><rect x="173.05" y="134" width="3.17" height="54" fill="#111317"/><rect x="180.97" y="134" width="4.76" height="54" fill="#111317"/><rect x="188.90" y="134" width="3.17" height="54" fill="#111317"/><rect x="195.24" y="134" width="1.59" height="54" fill="#111317"/><rect x="198.41" y="134" width="1.59" height="54" fill="#111317"/><rect x="203.17" y="134" width="1.59" height="54" fill="#111317"/><rect x="207.93" y="134" width="3.17" height="54" fill="#111317"/><rect x="215.86" y="134" width="3.17" height="54" fill="#111317"/><rect x="222.20" y="134" width="1.59" height="54" fill="#111317"/><rect x="225.37" y="134" width="4.76" height="54" fill="#111317"/><rect x="233.30" y="134" width="1.59" height="54" fill="#111317"/><rect x="238.05" y="134" width="3.17" height="54" fill="#111317"/><rect x="242.81" y="134" width="4.76" height="54" fill="#111317"/><rect x="250.74" y="134" width="4.76" height="54" fill="#111317"/><rect x="258.67" y="134" width="1.59" height="54" fill="#111317"/><rect x="263.42" y="134" width="3.17" height="54" fill="#111317"/><rect x="268.18" y="134" width="1.59" height="54" fill="#111317"/><rect x="272.94" y="134" width="1.59" height="54" fill="#111317"/><rect x="279.28" y="134" width="3.17" height="54" fill="#111317"/><rect x="285.62" y="134" width="3.17" height="54" fill="#111317"/><rect x="291.96" y="134" width="1.59" height="54" fill="#111317"/><rect x="296.72" y="134" width="4.76" height="54" fill="#111317"/><rect x="303.06" y="134" width="3.17" height="54" fill="#111317"/><rect x="307.82" y="134" width="4.76" height="54" fill="#111317"/><rect x="315.75" y="134" width="1.59" height="54" fill="#111317"/><rect x="320.50" y="134" width="1.59" height="54" fill="#111317"/><rect x="325.26" y="134" width="1.59" height="54" fill="#111317"/><rect x="331.60" y="134" width="3.17" height="54" fill="#111317"/><rect x="337.95" y="134" width="3.17" height="54" fill="#111317"/><rect x="344.29" y="134" width="3.17" height="54" fill="#111317"/><rect x="349.05" y="134" width="3.17" height="54" fill="#111317"/><rect x="355.39" y="134" width="3.17" height="54" fill="#111317"/><rect x="363.32" y="134" width="4.76" height="54" fill="#111317"/><rect x="369.66" y="134" width="1.59" height="54" fill="#111317"/><rect x="372.83" y="134" width="3.17" height="54" fill="#111317"/>
+    <text x="200" y="201" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="#111317">UMB-1998-0922-T002</text>
+    <text x="200" y="209.5" text-anchor="middle" font-family="Consolas, monospace" font-size="6.8" fill="#4E5563">ROUTE: ARKLAY LAB → RACCOON UNDERGROUND NEST</text>
+
+    <!-- 4. CONSIGNEE (收) -->
+    <rect x="12" y="212" width="376" height="86" fill="#FFFFFF" stroke="#111317" stroke-width="1.5"/>
+    <rect x="20" y="222" width="28" height="28" rx="3" fill="#111317"/>
+    <text x="34" y="241" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">收</text>
+    <text x="34" y="264" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#4E5563">TO</text>
+    <line x1="56" y1="212" x2="56" y2="298" stroke="#111317" stroke-width="1"/>
+    <text x="64" y="233" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="11.5" font-weight="800" fill="#111317">威廉·柏金博士 (Dr. W. Birkin) [LEVEL-5]</text>
+    <text x="64" y="253" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.8" font-weight="600" fill="#232730">浣熊市 NEST 地下研究设施 · B4 西区生物实验</text>
+    <text x="64" y="269" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.8" font-weight="600" fill="#232730">室 (Ext. 0928)</text>
+    <rect x="64" y="276" width="314" height="15" rx="2" fill="#FDF2F4"/>
+    <text x="70" y="286.5" font-family="Consolas, 'Microsoft YaHei', monospace" font-size="8" font-weight="700" fill="#C8102E">须核验 5 级门禁生物识别码签收 · BIOMETRIC CLEARANCE REQUIRED</text>
+
+    <!-- 5. CONSIGNOR (寄) -->
+    <rect x="12" y="298" width="376" height="68" fill="#FFFFFF" stroke="#111317" stroke-width="1.5"/>
+    <rect x="20" y="308" width="28" height="28" rx="3" fill="none" stroke="#111317" stroke-width="1.8"/>
+    <text x="34" y="327" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="14" font-weight="800" fill="#111317">寄</text>
+    <text x="34" y="350" text-anchor="middle" font-family="Consolas, monospace" font-size="7.8" font-weight="700" fill="#4E5563">FROM</text>
+    <line x1="56" y1="298" x2="56" y2="366" stroke="#111317" stroke-width="1"/>
+    <text x="64" y="317" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="10.2" font-weight="700" fill="#111317">阿克雷研究所样本转运处 [Auth: A. Wesker]</text>
+    <text x="64" y="335" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.2" fill="#323846">阿克雷山区 · 斯宾塞洋馆地下实验室 B3 出口</text>
+    <text x="64" y="354" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#4E5563">DISPATCH: 1998-09-22 02:47   |   HUB: RACCOON-ARKLAY</text>
+
+    <!-- 6. BIO SPECS + ICONS + QR -->
+    <rect x="12" y="366" width="376" height="118" fill="#FFFFFF" stroke="#111317" stroke-width="1.5"/>
+    <line x1="282" y1="366" x2="282" y2="484" stroke="#111317" stroke-width="1.2"/>
+    <line x1="12" y1="406" x2="282" y2="406" stroke="#111317" stroke-width="1"/>
+    <line x1="150" y1="366" x2="150" y2="406" stroke="#111317" stroke-width="1"/>
+    <line x1="12" y1="444" x2="282" y2="444" stroke="#111317" stroke-width="1"/>
+
+    <text x="19" y="379" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="#4E5563">温控要求 TEMP</text>
+    <text x="19" y="397" font-family="'Microsoft YaHei', Consolas, sans-serif" font-size="10" font-weight="800" fill="#111317">-80°C 液氮冷链 (LN2)</text>
+    <text x="157" y="379" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="#4E5563">安全等级 CONTAINMENT</text>
+    <text x="157" y="397" font-family="'Arial Black', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="800" fill="#C8102E">BSL-4 / CLASS IV</text>
+
+    <text x="19" y="419" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="#4E5563">托寄物 DECLARED CONTENTS  ·  WT: 4.20 KG</text>
+    <text x="19" y="436" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#111317">ε-毒株低温原液 ×3 [伪装申报: 医用免疫血清]</text>
+
+    
+      <g transform="translate(19, 450)">
+        <rect x="0" y="0" width="28" height="28" rx="3" fill="none" stroke="#C8102E" stroke-width="1.4"/>
+        
+      <g transform="translate(14, 14.5) scale(0.19)">
+        <defs>
+          <mask id="bioMask_V">
+            <rect x="-70" y="-70" width="140" height="140" fill="white"/>
+            <circle cx="0" cy="-34" r="21" fill="black"/>
+            <circle cx="29.44" cy="17" r="21" fill="black"/>
+            <circle cx="-29.44" cy="17" r="21" fill="black"/>
+            <circle cx="0" cy="0" r="7.5" fill="black"/>
+            <rect x="-2.4" y="0" width="4.8" height="32" fill="black"/>
+            <rect x="-2.4" y="0" width="4.8" height="32" fill="black" transform="rotate(120)"/>
+            <rect x="-2.4" y="0" width="4.8" height="32" fill="black" transform="rotate(240)"/>
+          </mask>
+        </defs>
+        <g mask="url(#bioMask_V)" fill="#C8102E">
+          <circle cx="0" cy="-26" r="30"/>
+          <circle cx="22.52" cy="13" r="30"/>
+          <circle cx="-22.52" cy="13" r="30"/>
+          <circle cx="0" cy="0" r="19" fill="none" stroke="#C8102E" stroke-width="5.5"/>
+        </g>
+      </g>
+
+        <g transform="translate(34, 0)">
+          <rect x="0" y="0" width="28" height="28" rx="3" fill="none" stroke="#111317" stroke-width="1.4"/>
+          <g stroke="#111317" stroke-width="1.6" stroke-linecap="round" transform="translate(14,14)">
+            <line x1="0" y1="-9" x2="0" y2="9"/>
+            <line x1="-7.8" y1="-4.5" x2="7.8" y2="4.5"/>
+            <line x1="-7.8" y1="4.5" x2="7.8" y2="-4.5"/>
+            <polyline points="-2.5,-7 0,-4.5 2.5,-7" fill="none"/>
+            <polyline points="-2.5,7 0,4.5 2.5,7" fill="none"/>
+          </g>
+        </g>
+
+        <g transform="translate(68, 0)">
+          <rect x="0" y="0" width="28" height="28" rx="3" fill="none" stroke="#111317" stroke-width="1.4"/>
+          <path d="M9.5,19 L9.5,8 M6.5,11.5 L9.5,7.5 L12.5,11.5 M18.5,19 L18.5,8 M15.5,11.5 L18.5,7.5 L21.5,11.5" fill="none" stroke="#111317" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="6" y1="22.5" x2="22" y2="22.5" stroke="#111317" stroke-width="1.8"/>
+        </g>
+
+        <g transform="translate(102, 0)">
+          <rect x="0" y="0" width="28" height="28" rx="3" fill="none" stroke="#111317" stroke-width="1.4"/>
+          <text x="14" y="13" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" font-weight="700" fill="#111317">NO</text>
+          <text x="14" y="21.5" text-anchor="middle" font-family="Consolas, monospace" font-size="6.8" font-weight="700" fill="#111317">X-RAY</text>
+          <line x1="4" y1="24" x2="24" y2="4" stroke="#C8102E" stroke-width="1.6"/>
+        </g>
+      </g>
+    <text x="158" y="461" font-family="'Microsoft YaHei', sans-serif" font-size="7.8" font-weight="700" fill="#111317">生物样本 · 严禁倒置</text>
+    <text x="158" y="473" font-family="Consolas, monospace" font-size="6.9" fill="#4E5563">BIO-HAZARD / KEEP FROZEN</text>
+
+    <text x="335" y="382" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" font-weight="700" fill="#111317">U-NET 溯源核验</text>
+    <rect x="293.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="297.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="313.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="353.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="369.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="390.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="394.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="394.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="394.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="394.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="394.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="394.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="394.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="394.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="398.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="402.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="406.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="410.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="410.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="410.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="410.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="410.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="297.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="313.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="353.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="369.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="414.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="418.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="297.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="321.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="345.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="422.00" width="4.15" height="4.15" fill="#111317"/><rect x="297.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="321.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="345.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="369.00" y="426.00" width="4.15" height="4.15" fill="#111317"/><rect x="297.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="313.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="345.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="430.00" width="4.15" height="4.15" fill="#111317"/><rect x="297.00" y="434.00" width="4.15" height="4.15" fill="#111317"/><rect x="313.00" y="434.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="434.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="434.00" width="4.15" height="4.15" fill="#111317"/><rect x="345.00" y="434.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="434.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="434.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="434.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="434.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="313.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="345.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="438.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="345.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="353.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="361.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="369.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="442.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="297.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="313.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="353.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="369.00" y="446.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="450.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="450.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="450.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="450.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="450.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="369.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="454.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="345.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="353.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="458.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="345.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="369.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="462.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="466.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="466.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="466.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="466.00" width="4.15" height="4.15" fill="#111317"/><rect x="341.00" y="466.00" width="4.15" height="4.15" fill="#111317"/><rect x="345.00" y="466.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="466.00" width="4.15" height="4.15" fill="#111317"/><rect x="373.00" y="466.00" width="4.15" height="4.15" fill="#111317"/><rect x="293.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="297.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="301.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="305.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="309.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="313.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="317.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="325.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="329.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="333.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="337.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="349.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="353.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="357.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="365.00" y="470.00" width="4.15" height="4.15" fill="#111317"/><rect x="369.00" y="470.00" width="4.15" height="4.15" fill="#111317"/>
+
+    <!-- 7. SIGN-OFF & U.S.S. STAMP -->
+    <rect x="12" y="484" width="376" height="62" fill="#FFFFFF" stroke="#111317" stroke-width="1.5"/>
+    <text x="20" y="501" font-family="'Microsoft YaHei', sans-serif" font-size="8.3" font-weight="700" fill="#111317">签收 / 护送员交接签名 (Custody): ____________</text>
+    <text x="20" y="519" font-family="'Microsoft YaHei', sans-serif" font-size="8" fill="#4E5563">封签查验: [  ] 完好密封  [  ] 破损 (启动红皇后隔离)</text>
+    <text x="20" y="536" font-family="Consolas, monospace" font-size="7.3" fill="#4E5563">EMERGENCY: 0-800-UMBRELLA · REF: ARKLAY-98</text>
+
+    <g transform="translate(324, 515) rotate(-11)">
+      <rect x="-54" y="-17" width="108" height="34" rx="3" fill="#FFFFFF" fill-opacity="0.92" stroke="#C8102E" stroke-width="2"/>
+      <rect x="-50" y="-13" width="100" height="26" rx="2" fill="none" stroke="#C8102E" stroke-width="0.9"/>
+      <text x="0" y="-1" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="8" font-weight="900" letter-spacing="0.5" fill="#C8102E">U.S.S. BIO-SEALED</text>
+      <text x="0" y="10" text-anchor="middle" font-family="Consolas, monospace" font-size="6.6" font-weight="700" fill="#C8102E">1998-09-22 · CLEARANCE OK</text>
+    </g>
+
+    <!-- 8. BOX SEAM FOLD & TAMPER STRIP -->
+    <rect x="0" y="556" width="400" height="48" fill="url(#hazardV)"/>
+    <rect x="26" y="566" width="348" height="28" rx="2" fill="#121418" stroke="#FFFFFF" stroke-width="1.2"/>
+    <line x1="0" y1="580" x2="26" y2="580" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <line x1="374" y1="580" x2="400" y2="580" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="200" y="578" text-anchor="middle" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">▼ 沿纸箱封口缝弯折密封 · FOLD ALONG BOX SEAM ▼</text>
+    <text x="200" y="590" text-anchor="middle" font-family="Consolas, monospace" font-size="7" letter-spacing="1.5" fill="#FF7B8E">TAMPER-EVIDENT PERFORATION LINE · 防拆易碎折线</text>
+
+    <!-- 9. TAMPER-EVIDENT SEAL FLAP -->
+    <rect x="12" y="612" width="376" height="256" fill="#FFFFFF" stroke="#111317" stroke-width="1.8"/>
+    <rect x="13" y="613" width="374" height="254" fill="url(#voidWatermarkV)"/>
+
+    <rect x="12" y="612" width="376" height="126" fill="#121418"/>
+    <g stroke="#555C6B" stroke-width="1">
+      <line x1="28" y1="675" x2="46" y2="675"/><line x1="37" y1="666" x2="37" y2="684"/>
+      <line x1="354" y1="675" x2="372" y2="675"/><line x1="363" y1="666" x2="363" y2="684"/>
+    </g>
+
+    <text x="68" y="655" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="1" fill="#A5AEBF">BIO-SECURITY</text>
+    <rect x="30" y="663" width="76" height="20" rx="2" fill="#C8102E"/>
+    <text x="68" y="676.5" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="9.5" font-weight="900" fill="#FFFFFF">LEVEL 4</text>
+    <text x="68" y="698" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="8" fill="#C7CDD8">拆封即毁</text>
+
+    <text x="332" y="655" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="1" fill="#A5AEBF">CONTAINMENT</text>
+    <rect x="294" y="663" width="76" height="20" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+    <text x="332" y="676.5" text-anchor="middle" font-family="Consolas, monospace" font-size="8.8" font-weight="700" fill="#FFFFFF">VOID SEAL</text>
+    <text x="332" y="698" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="8" fill="#C7CDD8">生物封签</text>
+
+    <circle cx="200" cy="675" r="52" fill="none" stroke="#C8102E" stroke-width="1.2" stroke-dasharray="4 3"/>
+    
+      <g transform="translate(200, 675) scale(0.46)">
+        <path d="M0,0 L-38.27,-92.39 Q0,-80 38.27,-92.39 Z" fill="#C8102E" stroke="#121418" stroke-width="4.5" stroke-linejoin="miter"/>
+        <path d="M0,0 L38.27,-92.39 Q56.57,-56.57 92.39,-38.27 Z" fill="#FFFFFF" stroke="#121418" stroke-width="4.5" stroke-linejoin="miter"/>
+        <path d="M0,0 L92.39,-38.27 Q80,0 92.39,38.27 Z" fill="#C8102E" stroke="#121418" stroke-width="4.5" stroke-linejoin="miter"/>
+        <path d="M0,0 L92.39,38.27 Q56.57,56.57 38.27,92.39 Z" fill="#FFFFFF" stroke="#121418" stroke-width="4.5" stroke-linejoin="miter"/>
+        <path d="M0,0 L38.27,92.39 Q0,80 -38.27,92.39 Z" fill="#C8102E" stroke="#121418" stroke-width="4.5" stroke-linejoin="miter"/>
+        <path d="M0,0 L-38.27,92.39 Q-56.57,56.57 -92.39,38.27 Z" fill="#FFFFFF" stroke="#121418" stroke-width="4.5" stroke-linejoin="miter"/>
+        <path d="M0,0 L-92.39,38.27 Q-80,0 -92.39,-38.27 Z" fill="#C8102E" stroke="#121418" stroke-width="4.5" stroke-linejoin="miter"/>
+        <path d="M0,0 L-92.39,-38.27 Q-56.57,-56.57 -38.27,-92.39 Z" fill="#FFFFFF" stroke="#121418" stroke-width="4.5" stroke-linejoin="miter"/>
+        <circle cx="0" cy="0" r="6.5" fill="#121418"/>
+      </g>
+
+    <text x="200" y="762" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="18.5" font-weight="900" letter-spacing="2.8" fill="#111317">UMBRELLA CORPORATION</text>
+    <text x="200" y="779" text-anchor="middle" font-family="Consolas, 'Times New Roman', serif" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="#C8102E">OUR BUSINESS IS LIFE ITSELF.</text>
+    <text x="200" y="794" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="8.8" font-weight="700" letter-spacing="1.2" fill="#4E5563">保护伞公司 · 生物安保防拆封口贴（非授权严禁开启）</text>
+
+    <rect x="20" y="802" width="360" height="16" rx="2" fill="#C8102E"/>
+    <text x="200" y="813" text-anchor="middle" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.4" fill="#FFFFFF">WARNING: TAMPER-EVIDENT SEAL · 封签破损请立即隔离并通知 U.S.S. 应急处</text>
+
+    <rect x="24.00" y="826" width="1.37" height="22" fill="#111317"/><rect x="26.05" y="826" width="0.70" height="22" fill="#111317"/><rect x="29.48" y="826" width="0.70" height="22" fill="#111317"/><rect x="31.53" y="826" width="1.37" height="22" fill="#111317"/><rect x="34.95" y="826" width="0.70" height="22" fill="#111317"/><rect x="37.01" y="826" width="0.70" height="22" fill="#111317"/><rect x="39.06" y="826" width="0.70" height="22" fill="#111317"/><rect x="41.12" y="826" width="2.05" height="22" fill="#111317"/><rect x="43.86" y="826" width="1.37" height="22" fill="#111317"/><rect x="46.59" y="826" width="1.37" height="22" fill="#111317"/><rect x="49.33" y="826" width="1.37" height="22" fill="#111317"/><rect x="51.39" y="826" width="1.37" height="22" fill="#111317"/><rect x="54.13" y="826" width="1.37" height="22" fill="#111317"/><rect x="56.86" y="826" width="1.37" height="22" fill="#111317"/><rect x="58.92" y="826" width="1.37" height="22" fill="#111317"/><rect x="61.66" y="826" width="0.70" height="22" fill="#111317"/><rect x="63.71" y="826" width="1.37" height="22" fill="#111317"/><rect x="67.14" y="826" width="0.70" height="22" fill="#111317"/><rect x="69.19" y="826" width="0.70" height="22" fill="#111317"/><rect x="71.24" y="826" width="1.37" height="22" fill="#111317"/><rect x="73.98" y="826" width="2.05" height="22" fill="#111317"/><rect x="76.72" y="826" width="1.37" height="22" fill="#111317"/><rect x="79.46" y="826" width="0.70" height="22" fill="#111317"/><rect x="81.51" y="826" width="2.05" height="22" fill="#111317"/><rect x="84.25" y="826" width="0.70" height="22" fill="#111317"/><rect x="86.31" y="826" width="1.37" height="22" fill="#111317"/><rect x="89.73" y="826" width="0.70" height="22" fill="#111317"/><rect x="91.78" y="826" width="2.05" height="22" fill="#111317"/><rect x="94.52" y="826" width="1.37" height="22" fill="#111317"/><rect x="96.58" y="826" width="2.05" height="22" fill="#111317"/><rect x="99.32" y="826" width="0.70" height="22" fill="#111317"/><rect x="101.37" y="826" width="2.05" height="22" fill="#111317"/><rect x="104.79" y="826" width="1.37" height="22" fill="#111317"/><rect x="106.85" y="826" width="1.37" height="22" fill="#111317"/><rect x="108.90" y="826" width="1.37" height="22" fill="#111317"/><rect x="111.64" y="826" width="1.37" height="22" fill="#111317"/><rect x="114.38" y="826" width="0.70" height="22" fill="#111317"/><rect x="117.12" y="826" width="1.37" height="22" fill="#111317"/><rect x="119.86" y="826" width="0.70" height="22" fill="#111317"/><rect x="121.91" y="826" width="0.70" height="22" fill="#111317"/><rect x="123.28" y="826" width="1.37" height="22" fill="#111317"/><rect x="126.02" y="826" width="2.05" height="22" fill="#111317"/><rect x="129.44" y="826" width="1.37" height="22" fill="#111317"/><rect x="132.18" y="826" width="2.05" height="22" fill="#111317"/><rect x="134.92" y="826" width="0.70" height="22" fill="#111317"/><rect x="136.97" y="826" width="0.70" height="22" fill="#111317"/><rect x="139.03" y="826" width="1.37" height="22" fill="#111317"/><rect x="141.08" y="826" width="2.05" height="22" fill="#111317"/><rect x="144.50" y="826" width="0.70" height="22" fill="#111317"/><rect x="146.56" y="826" width="0.70" height="22" fill="#111317"/><rect x="148.61" y="826" width="1.37" height="22" fill="#111317"/><rect x="152.04" y="826" width="0.70" height="22" fill="#111317"/><rect x="154.09" y="826" width="0.70" height="22" fill="#111317"/><rect x="156.83" y="826" width="1.37" height="22" fill="#111317"/><rect x="159.57" y="826" width="0.70" height="22" fill="#111317"/><rect x="160.94" y="826" width="2.05" height="22" fill="#111317"/><rect x="164.36" y="826" width="1.37" height="22" fill="#111317"/><rect x="167.10" y="826" width="1.37" height="22" fill="#111317"/><rect x="170.52" y="826" width="2.05" height="22" fill="#111317"/><rect x="173.26" y="826" width="0.70" height="22" fill="#111317"/><rect x="174.63" y="826" width="1.37" height="22" fill="#111317"/>
+    <text x="24" y="859" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="#111317">SEAL-980922-NEST04</text>
+    <text x="376" y="838" text-anchor="end" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="#111317">PROPERTY OF UMBRELLA INC.</text>
+    <text x="376" y="850" text-anchor="end" font-family="Consolas, monospace" font-size="7.5" fill="#4E5563">RACCOON CITY · ARKLAY DIV.</text>
+    <text x="376" y="861" text-anchor="end" font-family="Consolas, monospace" font-size="7.2" fill="#C8102E">DO NOT X-RAY / DO NOT INCINERATE</text>
+  </g>
+
+  <path d="M 16,4 H 384 Q 396,4 396,16 V 560 L 386,568 L 396,576 V 584 L 386,592 L 396,600 V 864 Q 396,876 384,876 H 16 Q 4,876 4,864 V 600 L 14,592 L 4,584 V 576 L 14,568 L 4,560 V 16 Q 4,4 16,4 Z" fill="none" stroke="#CBD2DF" stroke-width="1"/>
+</svg>

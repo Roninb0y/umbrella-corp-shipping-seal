@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMBRELLA CORP — 保护伞公司快递单封口贴设计工坊</title>
+  <style>
+    :root {
+      --bg: #0e1014;
+      --panel: #161920;
+      --panel-2: #1e232d;
+      --border: #2c3342;
+      --text: #e8ebf2;
+      --muted: #929bb0;
+      --red: #c8102e;
+      --red-bright: #e61c3d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag {
+      font-size: 10px;
+      background: rgba(200, 16, 46, 0.2);
+      color: #ff6b81;
+      border: 1px solid rgba(200, 16, 46, 0.5);
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: #4c566c; background: #262c38; }
+    button.primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--red-bright); border-color: var(--red-bright); }
+    .workspace {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 7px;
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .btn-group.three { grid-template-columns: 1fr; }
+    .seg-btn {
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .seg-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .seg-btn.active {
+      border-color: var(--red);
+      background: rgba(200, 16, 46, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(200, 16, 46, 0.4);
+    }
+    .field-grid { display: flex; flex-direction: column; gap: 9px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    input {
+      width: 100%;
+      background: #0f1218;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    input:focus { outline: none; border-color: var(--red); }
+
+    .stage {
+      background:
+        radial-gradient(circle at 25% 18%, rgba(200, 16, 46, 0.09), transparent 45%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 28px),
+        #101217;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 22px 24px 44px;
+      overflow: auto;
+      gap: 16px;
+    }
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .view-tabs {
+      display: inline-flex;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .view-tab.active {
+      background: var(--red);
+      color: #fff;
+    }
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(22, 25, 32, 0.88);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: Consolas, monospace;
+    }
+    .stage-meta strong { color: var(--text); }
+
+    .preview-shell {
+      filter: drop-shadow(0 24px 46px rgba(0, 0, 0, 0.68));
+      max-width: 100%;
+    }
+    .preview-shell svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* 3D Isometric Parcel Box Mockup */
+    .mockup-stage {
+      display: none;
+      width: 100%;
+      max-width: 760px;
+      min-height: 540px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 20px;
+      perspective: 1400px;
+      padding: 30px 10px 20px;
+    }
+    .mockup-stage.active { display: flex; }
+    .box-scene {
+      position: relative;
+      width: 360px;
+      height: 220px;
+      transform-style: preserve-3d;
+      transform: rotateX(52deg) rotateZ(-34deg);
+      transition: transform 0.35s ease;
+      margin-top: 70px;
+      margin-bottom: 50px;
+    }
+    .box-face {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    /* Cardboard top lid (360 x 320) */
+    .box-top {
+      width: 360px;
+      height: 320px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 6px),
+        linear-gradient(135deg, #32363f 0%, #242830 100%);
+      transform: translateZ(150px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 36px rgba(0,0,0,0.45);
+    }
+    .box-top::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 2px;
+      background: rgba(0,0,0,0.45);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .box-top-label {
+      width: 210px;
+      height: 294px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .box-top-label svg {
+      width: 210px;
+      height: 462px;
+      display: block;
+    }
+    /* Front face (360 x 150) where the tamper-evident seal folds down! */
+    .box-front {
+      width: 360px;
+      height: 150px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 5px),
+        linear-gradient(180deg, #1d2027 0%, #14171d 100%);
+      transform: rotateX(-90deg) translateZ(245px) translateY(-75px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 6px 18px rgba(0,0,0,0.6);
+    }
+    .box-front-seal {
+      width: 210px;
+      height: 168px;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.55);
+    }
+    .box-front-seal svg {
+      width: 210px;
+      height: 462px;
+      margin-top: -294px;
+      display: block;
+    }
+    /* Right side face (320 x 150) */
+    .box-right {
+      width: 320px;
+      height: 150px;
+      background: linear-gradient(180deg, #272b34 0%, #191c22 100%);
+      transform: rotateY(90deg) rotateZ(-90deg) translateZ(200px) translateX(-75px) translateY(0px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.14);
+      font-family: "Arial Black", sans-serif;
+      font-size: 16px;
+      letter-spacing: 3px;
+    }
+    .box-shadow {
+      position: absolute;
+      width: 370px;
+      height: 330px;
+      background: rgba(0, 0, 0, 0.58);
+      filter: blur(26px);
+      transform: translateZ(-2px);
+    }
+    .mockup-caption {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      max-width: 560px;
+      line-height: 1.6;
+    }
+    .angle-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .angle-controls input[type="range"] {
+      width: 140px;
+      accent-color: var(--red);
+    }
+
+    .note-bar {
+      max-width: 720px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      header, aside, .stage-toolbar, .note-bar, .mockup-stage { display: none !important; }
+      .workspace { display: block !important; }
+      .stage { background: none !important; padding: 0 !important; display: block !important; }
+      .preview-shell { display: block !important; filter: none !important; }
+      .preview-shell svg { width: var(--print-w, 100mm) !important; height: var(--print-h, 220mm) !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="34" height="34" viewBox="-110 -110 220 220" aria-hidden="true">
+        <path d="M0,0 L-38.27,-92.39 Q0,-80 38.27,-92.39 Z" fill="#C8102E" stroke="#111" stroke-width="5"/>
+        <path d="M0,0 L38.27,-92.39 Q56.57,-56.57 92.39,-38.27 Z" fill="#FFFFFF" stroke="#111" stroke-width="5"/>
+        <path d="M0,0 L92.39,-38.27 Q80,0 92.39,38.27 Z" fill="#C8102E" stroke="#111" stroke-width="5"/>
+        <path d="M0,0 L92.39,38.27 Q56.57,56.57 38.27,92.39 Z" fill="#FFFFFF" stroke="#111" stroke-width="5"/>
+        <path d="M0,0 L38.27,92.39 Q0,80 -38.27,92.39 Z" fill="#C8102E" stroke="#111" stroke-width="5"/>
+        <path d="M0,0 L-38.27,92.39 Q-56.57,56.57 -92.39,38.27 Z" fill="#FFFFFF" stroke="#111" stroke-width="5"/>
+        <path d="M0,0 L-92.39,38.27 Q-80,0 -92.39,-38.27 Z" fill="#C8102E" stroke="#111" stroke-width="5"/>
+        <path d="M0,0 L-92.39,-38.27 Q-56.57,-56.57 -38.27,-92.39 Z" fill="#FFFFFF" stroke="#111" stroke-width="5"/>
+        <circle cx="0" cy="0" r="8" fill="#111"/>
+      </svg>
+      <div>
+        <h1>UMBRELLA BIO-LOGISTICS <span class="brand-tag">SEAL DESIGNER</span></h1>
+        <p>生化危机 · 保护伞公司快递单封口贴（支持实时编辑、3D 贴箱预览与 300 DPI 打印导出）</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnDownloadSvg">导出矢量 SVG</button>
+      <button id="btnDownloadPng" class="primary">导出高清 PNG (300 DPI)</button>
+      <button id="btnPrint">直接打印</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside>
+      <div>
+        <div class="section-title">1. 版式与实物尺寸 Layout</div>
+        <div class="btn-group">
+          <button class="seg-btn active" data-layout="vertical">
+            竖版连体封口贴
+            <small>100 × 220 mm · 顶盖+前折</small>
+          </button>
+          <button class="seg-btn" data-layout="horizontal">
+            横版跨缝封箱贴
+            <small>220 × 85 mm · 居中跨箱缝</small>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">2. 印刷配色 Color Mode</div>
+        <div class="btn-group">
+          <button class="seg-btn active" data-color="corporate">
+            经典红黑企业版
+            <small>铜版不干胶 / 彩印</small>
+          </button>
+          <button class="seg-btn" data-color="thermal">
+            纯黑热敏面单版
+            <small>100mm 热敏打印机直出</small>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">3. 生化危机世界观预设 Presets</div>
+        <div class="btn-group three">
+          <button class="seg-btn active" data-preset="nest">
+            T-病毒原型冷链单 · NEST 地下设施
+            <small>1998-09-22 · 阿克雷研究所 → 威廉·柏金博士</small>
+          </button>
+          <button class="seg-btn" data-preset="leon2">
+            里昂彩蛋 · RE2 警局入职第一天
+            <small>1998-09-29 · 艾达匿名转寄 → R.P.D. 西侧办公室</small>
+          </button>
+          <button class="seg-btn" data-preset="leon4">
+            里昂彩蛋 · RE4 西班牙特勤空投
+            <small>2004-09-28 · 商人/艾达代发 → 瓦尔德洛博斯村</small>
+          </button>
+          <button class="seg-btn" data-preset="uss">
+            G-病毒机密回收封条 · U.S.S. 阿尔法小队
+            <small>1998-09-29 · 代号「死神」HUNK → 保护伞欧洲总部</small>
+          </button>
+          <button class="seg-btn" data-preset="civilian">
+            保护伞制药 · 民用伪装医药特快 (日常可用)
+            <small>Aqua Cure 医药冷链伪装版 · 低调彩蛋风格</small>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">4. 自定义面单内容 Custom Fields</div>
+        <div class="field-grid">
+          <div class="field-row">
+            <label class="field">三段分拣码 Routing Code
+              <input id="f_routing" type="text" />
+            </label>
+            <label class="field">服务等级 Tier Badge
+              <input id="f_tier" type="text" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">快递单号 Tracking No.
+              <input id="f_tracking" type="text" />
+            </label>
+            <label class="field">防拆封签号 Seal ID
+              <input id="f_sealId" type="text" />
+            </label>
+          </div>
+          <label class="field">收件人 Consignee
+            <input id="f_toName" type="text" />
+          </label>
+          <label class="field">收件地址 Destination
+            <input id="f_toAddr" type="text" />
+          </label>
+          <label class="field">寄件人 / 授权方 Consignor
+            <input id="f_fromName" type="text" />
+          </label>
+          <label class="field">寄件设施 Origin Facility
+            <input id="f_fromAddr" type="text" />
+          </label>
+          <div class="field-row">
+            <label class="field">温控要求 Temp
+              <input id="f_temp" type="text" />
+            </label>
+            <label class="field">生物安全等级 Class
+              <input id="f_bsl" type="text" />
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">重量 Weight
+              <input id="f_weight" type="text" />
+            </label>
+            <label class="field">揽收时间 Dispatch Date
+              <input id="f_date" type="text" />
+            </label>
+          </div>
+          <label class="field">托寄物申报 Declared Contents
+            <input id="f_contents" type="text" />
+          </label>
+          <label class="field">查验印章文字 Stamp Text
+            <input id="f_stamp" type="text" />
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-toolbar">
+        <div class="view-tabs">
+          <button class="view-tab active" data-view="flat">平面印刷视图 Flat Print</button>
+          <button class="view-tab" data-view="mockup">3D 贴箱效果 3D Box Mockup</button>
+        </div>
+        <div class="stage-meta">
+          <span>尺寸: <strong id="metaDim">100 × 220 mm</strong></span>
+          <span>·</span>
+          <span>折缝: <strong id="metaSeam">Y = 145 mm (顶盖+前折)</strong></span>
+        </div>
+      </div>
+
+      <div class="preview-shell" id="previewShell"></div>
+
+      <div class="mockup-stage" id="mockupStage">
+        <div class="box-scene" id="boxScene">
+          <div class="box-shadow"></div>
+          <div class="box-face box-top">
+            <div class="box-top-label" id="mockupTop"></div>
+          </div>
+          <div class="box-face box-front">
+            <div class="box-front-seal" id="mockupFront"></div>
+          </div>
+          <div class="box-face box-right">UMBRELLA BIO-CARGO</div>
+        </div>
+        <div class="angle-controls">
+          <span>旋转视角</span>
+          <input id="angleRange" type="range" min="-65" max="15" value="-34" />
+        </div>
+        <div class="mockup-caption">
+          3D 实物贴箱示意（竖版 100×220mm 连体封口贴）：上方快递面单平贴于箱顶，中间红黑警示折线对准纸箱前端盖缝弯折 90°，保护伞防拆封口舌片锁死正面开合处。
+        </div>
+      </div>
+
+      <div class="note-bar">
+        提示：贴箱时请将<strong>主面单区</strong>平贴于纸箱顶部，沿中间<strong>警示折线（FOLD ALONG BOX SEAM）</strong>弯折 90° 并将<strong>保护伞徽标封口舌片</strong>压贴于纸箱正面盖缝上。日常寄件可切换「民用伪装医药特快」填入真实收寄信息。
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const PRESETS = {
+      nest: {
+        routing: "RC-098  NEST-B4  014",
+        tier: "BIO-COLD · S级绝密",
+        tracking: "UMB-1998-0922-T002",
+        sealId: "SEAL-980922-NEST04",
+        toName: "威廉·柏金博士 (Dr. W. Birkin) [LEVEL-5]",
+        toAddr: "浣熊市 NEST 地下研究设施 · B4 西区生物实验室 (Ext. 0928)",
+        fromName: "阿克雷研究所样本转运处 [Auth: A. Wesker]",
+        fromAddr: "阿克雷山区 · 斯宾塞洋馆地下实验室 B3 出口",
+        temp: "-80°C 液氮冷链 (LN2)",
+        bsl: "BSL-4 / CLASS IV",
+        weight: "4.20 KG",
+        date: "1998-09-22 02:47",
+        contents: "ε-毒株低温原液 ×3 [伪装申报: 医用免疫血清]",
+        stamp: "U.S.S. BIO-SEALED",
+        routeSub: "ROUTE: ARKLAY LAB → RACCOON UNDERGROUND NEST"
+      },
+      leon2: {
+        routing: "RPD-98  WEST-01  LSK",
+        tier: "R.P.D. 入职急件",
+        tracking: "UMB-1998-0929-LSK1",
+        sealId: "SEAL-980929-RPD01",
+        toName: "里昂·S·肯尼迪 (Leon S. Kennedy)",
+        toAddr: "浣熊市警察局 (R.P.D.) 1F 西侧办公室 · 桌锁 NED/MRG",
+        fromName: "艾达·王 (Ada Wong) / 保护伞匿名转运",
+        fromAddr: "浣熊市 NEST 地下设施 · 秘密拦截转寄点",
+        temp: "常温 · 严禁里昂驾车",
+        bsl: "BSL-4 / 新人专享",
+        weight: "2.98 KG",
+        date: "1998-09-29 20:15",
+        contents: "红绿混合草药×3 / 马蒂尔达配件 [伪装: 急救补给]",
+        stamp: "WELCOME LEON!",
+        routeSub: "ROUTE: UMBRELLA INTERCEPT → R.P.D. WEST OFFICE"
+      },
+      leon4: {
+        routing: "DSO-04  VAL-06  LSK",
+        tier: "DSO 特勤空投",
+        tracking: "UMB-2004-0928-RE04",
+        sealId: "SEAL-040928-ADA04",
+        toName: "里昂·S·肯尼迪 (Agent Leon)",
+        toAddr: "西班牙山区 · 瓦尔德洛博斯村 (联络频道: Hunnigan)",
+        fromName: "神秘武器商人 · 艾达王匿名代发",
+        fromAddr: "保护伞欧洲遗留仓库 · 神秘手提箱分拨中心",
+        temp: "常温 · 防潮防电锯",
+        bsl: "S+ 级特勤物资",
+        weight: "4.04 KG",
+        date: "2004-09-28 08:30",
+        contents: "红绿黄草药 / 飞行员夹克 / 特制红弹头火箭筒",
+        stamp: "BINGO APPROVED",
+        routeSub: "ROUTE: UMBRELLA EU DEPOT → VALDELOBOS DROP"
+      },
+      uss: {
+        routing: "USS-α  EXT-04  HQ-EU",
+        tier: "U.S.S. 特勤回收",
+        tracking: "UMB-1998-0929-G001",
+        sealId: "SEAL-980929-HUNK01",
+        toName: "保护伞欧洲总部 · 第六生物武器局",
+        toAddr: "法国巴黎 · 保护伞欧洲研发中心地下收容库 (Priority Alpha)",
+        fromName: "U.S.S. 阿尔法小队 · 代号「死神」HUNK",
+        fromAddr: "浣熊市地下水道东段 · 紧急直升机撤离点 (R.P.D. 东侧)",
+        temp: "-20°C 钛合金恒温箱",
+        bsl: "BSL-4 / EYES ONLY",
+        weight: "6.85 KG",
+        date: "1998-09-29 04:15",
+        contents: "G-样本收容箱 ×1 [最高机密 · 严禁X光扫描]",
+        stamp: "ALPHA TEAM VERIFIED",
+        routeSub: "ROUTE: RACCOON EXTRACTION → UMBRELLA EUROPE HQ"
+      },
+      civilian: {
+        routing: "RC-MED  042-A  EXP",
+        tier: "保护伞医药 · 特快",
+        tracking: "UMB-2026-1202-P884",
+        sealId: "SEAL-261202-PHARM8",
+        toName: "收件人姓名 / 保护伞合作医疗中心",
+        toAddr: "浣熊市商业中区 · 斯宾塞纪念医院药剂科 3 号窗口",
+        fromName: "保护伞制药股份公司 (Umbrella Pharmaceuticals)",
+        fromAddr: "浣熊市工业东区 · 保护伞医药冷链分拨中心 (0-800-UMBRELLA)",
+        temp: "2°C ~ 8°C 医药冷藏",
+        bsl: "GMP 医药合规",
+        weight: "1.35 KG",
+        date: "2026-12-02 16:47",
+        contents: "Aqua Cure 医用修复软膏 / 常规临床生物制剂",
+        stamp: "PHARMA QC PASSED",
+        routeSub: "ROUTE: UMBRELLA PHARMA HUB → COMMERCIAL EXPRESS"
+      }
+    };
+
+    const state = {
+      layout: "vertical",
+      color: "corporate",
+      preset: "nest",
+      view: "flat",
+      data: { ...PRESETS.nest }
+    };
+
+    function escapeXml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function generateBarcodeRects(text, x, y, width, height, fill) {
+      const patterns = [
+        [2,1,2,2,2,2],[2,2,2,1,2,2],[2,2,2,2,2,1],[1,2,1,2,2,3],[1,2,1,3,2,2],
+        [1,3,1,2,2,2],[1,2,2,2,1,3],[1,2,2,3,1,2],[1,3,2,2,1,2],[2,2,1,2,1,3],
+        [2,2,1,3,1,2],[2,3,1,2,1,2],[1,1,2,2,3,2],[1,2,2,1,3,2],[1,2,2,2,3,1],
+        [1,1,3,2,2,2],[1,2,3,1,2,2],[1,2,3,2,2,1],[2,2,3,2,1,1],[2,2,1,1,3,2],
+        [2,2,1,2,3,1],[2,1,3,2,1,2],[2,2,3,1,1,2],[3,1,2,1,3,1],[3,1,1,2,2,2],
+        [3,2,1,1,2,2],[3,2,1,2,2,1],[3,1,2,2,1,2],[3,2,2,1,1,2],[3,2,2,2,1,1]
+      ];
+      const modules = [2,1,1,4,1,2];
+      const clean = (text || "UMB-1998-0922").toUpperCase();
+      for (let i = 0; i < clean.length; i++) {
+        const code = (clean.charCodeAt(i) * 7 + i * 13) % patterns.length;
+        modules.push(...patterns[code]);
+      }
+      modules.push(2,3,3,1,1,1,2);
+      const totalUnits = modules.reduce((a, b) => a + b, 0);
+      const unitW = width / totalUnits;
+      let cursor = x;
+      let out = "";
+      for (let i = 0; i < modules.length; i++) {
+        const w = modules[i] * unitW;
+        if (i % 2 === 0) {
+          out += `<rect x="${cursor.toFixed(2)}" y="${y}" width="${Math.max(w, 0.7).toFixed(2)}" height="${height}" fill="${fill}"/>`;
+        }
+        cursor += w;
+      }
+      return out;
+    }
+
+    function generateQrMatrix(seedText, x, y, size, fill) {
+      const n = 21;
+      const cell = size / n;
+      const grid = Array.from({ length: n }, () => Array(n).fill(false));
+      const reserved = Array.from({ length: n }, () => Array(n).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+            reserved[rr][cc] = true;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            grid[rr][cc] = inBox && (onBorder || inCore);
+          }
+        }
+      }
+      placeFinder(0, 0);
+      placeFinder(0, n - 7);
+      placeFinder(n - 7, 0);
+
+      for (let i = 8; i < n - 8; i++) {
+        reserved[6][i] = reserved[i][6] = true;
+        grid[6][i] = grid[i][6] = i % 2 === 0;
+      }
+
+      let hash = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        hash ^= seedText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (reserved[r][c]) continue;
+          hash ^= (r * 31 + c * 17);
+          hash = Math.imul(hash, 16777619);
+          grid[r][c] = ((hash >>> 0) % 100) < 48;
+        }
+      }
+
+      let rects = "";
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (grid[r][c]) {
+            rects += `<rect x="${(x + c * cell).toFixed(2)}" y="${(y + r * cell).toFixed(2)}" width="${(cell + 0.15).toFixed(2)}" height="${(cell + 0.15).toFixed(2)}" fill="${fill}"/>`;
+          }
+        }
+      }
+      return rects;
+    }
+
+    function umbrellaLogoGroup(cx, cy, scale, redColor, whiteColor, strokeColor, strokeW = 4.5) {
+      return `
+      <g transform="translate(${cx}, ${cy}) scale(${scale})">
+        <path d="M0,0 L-38.27,-92.39 Q0,-80 38.27,-92.39 Z" fill="${redColor}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="miter"/>
+        <path d="M0,0 L38.27,-92.39 Q56.57,-56.57 92.39,-38.27 Z" fill="${whiteColor}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="miter"/>
+        <path d="M0,0 L92.39,-38.27 Q80,0 92.39,38.27 Z" fill="${redColor}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="miter"/>
+        <path d="M0,0 L92.39,38.27 Q56.57,56.57 38.27,92.39 Z" fill="${whiteColor}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="miter"/>
+        <path d="M0,0 L38.27,92.39 Q0,80 -38.27,92.39 Z" fill="${redColor}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="miter"/>
+        <path d="M0,0 L-38.27,92.39 Q-56.57,56.57 -92.39,38.27 Z" fill="${whiteColor}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="miter"/>
+        <path d="M0,0 L-92.39,38.27 Q-80,0 -92.39,-38.27 Z" fill="${redColor}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="miter"/>
+        <path d="M0,0 L-92.39,-38.27 Q-56.57,-56.57 -38.27,-92.39 Z" fill="${whiteColor}" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linejoin="miter"/>
+        <circle cx="0" cy="0" r="6.5" fill="${strokeColor}"/>
+      </g>`;
+    }
+
+    function biohazardIcon(cx, cy, scale, color, maskId) {
+      return `
+      <g transform="translate(${cx}, ${cy}) scale(${scale})">
+        <defs>
+          <mask id="${maskId}">
+            <rect x="-70" y="-70" width="140" height="140" fill="white"/>
+            <circle cx="0" cy="-34" r="21" fill="black"/>
+            <circle cx="29.44" cy="17" r="21" fill="black"/>
+            <circle cx="-29.44" cy="17" r="21" fill="black"/>
+            <circle cx="0" cy="0" r="7.5" fill="black"/>
+            <rect x="-2.4" y="0" width="4.8" height="32" fill="black"/>
+            <rect x="-2.4" y="0" width="4.8" height="32" fill="black" transform="rotate(120)"/>
+            <rect x="-2.4" y="0" width="4.8" height="32" fill="black" transform="rotate(240)"/>
+          </mask>
+        </defs>
+        <g mask="url(#${maskId})" fill="${color}">
+          <circle cx="0" cy="-26" r="30"/>
+          <circle cx="22.52" cy="13" r="30"/>
+          <circle cx="-22.52" cy="13" r="30"/>
+          <circle cx="0" cy="0" r="19" fill="none" stroke="${color}" stroke-width="5.5"/>
+        </g>
+      </g>`;
+    }
+
+    function handlingIconsRow(x, y, ink, accent, maskSuffix) {
+      return `
+      <g transform="translate(${x}, ${y})">
+        <rect x="0" y="0" width="28" height="28" rx="3" fill="none" stroke="${accent}" stroke-width="1.4"/>
+        ${biohazardIcon(14, 14.5, 0.19, accent, "bioMask_" + maskSuffix)}
+
+        <g transform="translate(34, 0)">
+          <rect x="0" y="0" width="28" height="28" rx="3" fill="none" stroke="${ink}" stroke-width="1.4"/>
+          <g stroke="${ink}" stroke-width="1.6" stroke-linecap="round" transform="translate(14,14)">
+            <line x1="0" y1="-9" x2="0" y2="9"/>
+            <line x1="-7.8" y1="-4.5" x2="7.8" y2="4.5"/>
+            <line x1="-7.8" y1="4.5" x2="7.8" y2="-4.5"/>
+            <polyline points="-2.5,-7 0,-4.5 2.5,-7" fill="none"/>
+            <polyline points="-2.5,7 0,4.5 2.5,7" fill="none"/>
+          </g>
+        </g>
+
+        <g transform="translate(68, 0)">
+          <rect x="0" y="0" width="28" height="28" rx="3" fill="none" stroke="${ink}" stroke-width="1.4"/>
+          <path d="M9.5,19 L9.5,8 M6.5,11.5 L9.5,7.5 L12.5,11.5 M18.5,19 L18.5,8 M15.5,11.5 L18.5,7.5 L21.5,11.5" fill="none" stroke="${ink}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="6" y1="22.5" x2="22" y2="22.5" stroke="${ink}" stroke-width="1.8"/>
+        </g>
+
+        <g transform="translate(102, 0)">
+          <rect x="0" y="0" width="28" height="28" rx="3" fill="none" stroke="${ink}" stroke-width="1.4"/>
+          <text x="14" y="13" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" font-weight="700" fill="${ink}">NO</text>
+          <text x="14" y="21.5" text-anchor="middle" font-family="Consolas, monospace" font-size="6.8" font-weight="700" fill="${ink}">X-RAY</text>
+          <line x1="4" y1="24" x2="24" y2="4" stroke="${accent}" stroke-width="1.6"/>
+        </g>
+      </g>`;
+    }
+
+    function buildVerticalSvg(d, isThermal, idSuffix = "") {
+      const ink = "#111317";
+      const red = isThermal ? "#111317" : "#C8102E";
+      const softRedBg = isThermal ? "#EFEFEF" : "#FDF2F4";
+      const darkPanel = "#121418";
+      const muted = "#4E5563";
+      const paper = "#FFFFFF";
+      const hazardA = red;
+      const hazardB = isThermal ? "#FFFFFF" : "#121418";
+
+      const barcodeMain = generateBarcodeRects(d.tracking, 24, 134, 352, 54, ink);
+      const barcodeMini = generateBarcodeRects(d.sealId, 24, 826, 152, 22, ink);
+      const qr = generateQrMatrix(`${d.tracking}|${d.sealId}|${d.routing}`, 293, 390, 84, ink);
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="220mm" viewBox="0 0 400 880">
+  <defs>
+    <pattern id="hazardV${idSuffix}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="16" fill="${hazardA}"/>
+      <rect x="8" width="8" height="16" fill="${hazardB}"/>
+    </pattern>
+    <pattern id="voidWatermarkV${idSuffix}" width="120" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <text x="4" y="18" font-family="Consolas, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="${isThermal ? '#E3E3E3' : '#F3D8DD'}">VOID IF BROKEN · 拆封即毁</text>
+    </pattern>
+    <clipPath id="dieCutV${idSuffix}">
+      <path d="M 16,4 H 384 Q 396,4 396,16 V 560 L 386,568 L 396,576 V 584 L 386,592 L 396,600 V 864 Q 396,876 384,876 H 16 Q 4,876 4,864 V 600 L 14,592 L 4,584 V 576 L 14,568 L 4,560 V 16 Q 4,4 16,4 Z"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#dieCutV${idSuffix})">
+    <rect x="0" y="0" width="400" height="880" fill="${paper}"/>
+
+    <!-- 1. HEADER BAR -->
+    <rect x="12" y="12" width="376" height="54" fill="${darkPanel}"/>
+    <rect x="12" y="62" width="376" height="4" fill="${red}"/>
+    ${umbrellaLogoGroup(41, 37, 0.20, isThermal ? "#FFFFFF" : "#C8102E", isThermal ? "#121418" : "#FFFFFF", "#121418", 5)}
+    <text x="68" y="33" font-family="'Arial Black', Arial, sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.8" fill="#FFFFFF">UMBRELLA LOGISTICS</text>
+    <text x="68" y="49" font-family="'Microsoft YaHei', sans-serif" font-size="8.6" font-weight="600" letter-spacing="0.4" fill="#D2D6DF">保护伞生物冷链特快 · BIO-COURIER</text>
+    <rect x="276" y="24" width="104" height="24" rx="2" fill="${isThermal ? '#FFFFFF' : red}"/>
+    <text x="328" y="39.5" text-anchor="middle" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9" font-weight="800" fill="${isThermal ? '#121418' : '#FFFFFF'}">${escapeXml(d.tier)}</text>
+
+    <!-- 2. ROUTING CODE -->
+    <rect x="12" y="66" width="376" height="56" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <text x="20" y="80" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="${muted}">SORTING / ROUTING CODE · 区域分拣三段码</text>
+    <text x="380" y="80" text-anchor="end" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="${red}">PRIORITY EXPRESS</text>
+    <text x="200" y="112" text-anchor="middle" font-family="'Arial Black', Consolas, monospace" font-size="26.5" font-weight="900" letter-spacing="1.6" fill="${ink}">${escapeXml(d.routing)}</text>
+
+    <!-- 3. PRIMARY BARCODE -->
+    <rect x="12" y="122" width="376" height="90" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    ${barcodeMain}
+    <text x="200" y="201" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="700" letter-spacing="2.4" fill="${ink}">${escapeXml(d.tracking)}</text>
+    <text x="200" y="209.5" text-anchor="middle" font-family="Consolas, monospace" font-size="6.8" fill="${muted}">${escapeXml(d.routeSub || "UMBRELLA GLOBAL BIO-LOGISTICS NETWORK")}</text>
+
+    <!-- 4. CONSIGNEE (收) -->
+    <rect x="12" y="212" width="376" height="86" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <rect x="20" y="222" width="28" height="28" rx="3" fill="${ink}"/>
+    <text x="34" y="241" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">收</text>
+    <text x="34" y="264" text-anchor="middle" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="${muted}">TO</text>
+    <line x1="56" y1="212" x2="56" y2="298" stroke="${ink}" stroke-width="1"/>
+    <text x="64" y="233" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="11.5" font-weight="800" fill="${ink}">${escapeXml(d.toName)}</text>
+    <text x="64" y="253" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.8" font-weight="600" fill="#232730">${escapeXml(d.toAddr.slice(0, 27))}</text>
+    <text x="64" y="269" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.8" font-weight="600" fill="#232730">${escapeXml(d.toAddr.slice(27))}</text>
+    <rect x="64" y="276" width="314" height="15" rx="2" fill="${softRedBg}"/>
+    <text x="70" y="286.5" font-family="Consolas, 'Microsoft YaHei', monospace" font-size="8" font-weight="700" fill="${red}">须核验 5 级门禁生物识别码签收 · BIOMETRIC CLEARANCE REQUIRED</text>
+
+    <!-- 5. CONSIGNOR (寄) -->
+    <rect x="12" y="298" width="376" height="68" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <rect x="20" y="308" width="28" height="28" rx="3" fill="none" stroke="${ink}" stroke-width="1.8"/>
+    <text x="34" y="327" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="14" font-weight="800" fill="${ink}">寄</text>
+    <text x="34" y="350" text-anchor="middle" font-family="Consolas, monospace" font-size="7.8" font-weight="700" fill="${muted}">FROM</text>
+    <line x1="56" y1="298" x2="56" y2="366" stroke="${ink}" stroke-width="1"/>
+    <text x="64" y="317" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="10.2" font-weight="700" fill="${ink}">${escapeXml(d.fromName)}</text>
+    <text x="64" y="335" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.2" fill="#323846">${escapeXml(d.fromAddr)}</text>
+    <text x="64" y="354" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="${muted}">DISPATCH: ${escapeXml(d.date)}   |   HUB: RACCOON-ARKLAY</text>
+
+    <!-- 6. BIO SPECS + ICONS + QR -->
+    <rect x="12" y="366" width="376" height="118" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <line x1="282" y1="366" x2="282" y2="484" stroke="${ink}" stroke-width="1.2"/>
+    <line x1="12" y1="406" x2="282" y2="406" stroke="${ink}" stroke-width="1"/>
+    <line x1="150" y1="366" x2="150" y2="406" stroke="${ink}" stroke-width="1"/>
+    <line x1="12" y1="444" x2="282" y2="444" stroke="${ink}" stroke-width="1"/>
+
+    <text x="19" y="379" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="${muted}">温控要求 TEMP</text>
+    <text x="19" y="397" font-family="'Microsoft YaHei', Consolas, sans-serif" font-size="10" font-weight="800" fill="${ink}">${escapeXml(d.temp)}</text>
+    <text x="157" y="379" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="${muted}">安全等级 CONTAINMENT</text>
+    <text x="157" y="397" font-family="'Arial Black', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="800" fill="${red}">${escapeXml(d.bsl)}</text>
+
+    <text x="19" y="419" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="${muted}">托寄物 DECLARED CONTENTS  ·  WT: ${escapeXml(d.weight)}</text>
+    <text x="19" y="436" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="8.8" font-weight="700" fill="${ink}">${escapeXml(d.contents)}</text>
+
+    ${handlingIconsRow(19, 450, ink, red, "V" + idSuffix)}
+    <text x="158" y="461" font-family="'Microsoft YaHei', sans-serif" font-size="7.8" font-weight="700" fill="${ink}">生物样本 · 严禁倒置</text>
+    <text x="158" y="473" font-family="Consolas, monospace" font-size="6.9" fill="${muted}">BIO-HAZARD / KEEP FROZEN</text>
+
+    <text x="335" y="382" text-anchor="middle" font-family="Consolas, monospace" font-size="7.5" font-weight="700" fill="${ink}">U-NET 溯源核验</text>
+    ${qr}
+
+    <!-- 7. SIGN-OFF & U.S.S. STAMP -->
+    <rect x="12" y="484" width="376" height="62" fill="${paper}" stroke="${ink}" stroke-width="1.5"/>
+    <text x="20" y="501" font-family="'Microsoft YaHei', sans-serif" font-size="8.3" font-weight="700" fill="${ink}">签收 / 护送员交接签名 (Custody): ____________</text>
+    <text x="20" y="519" font-family="'Microsoft YaHei', sans-serif" font-size="8" fill="${muted}">封签查验: [  ] 完好密封  [  ] 破损 (启动红皇后隔离)</text>
+    <text x="20" y="536" font-family="Consolas, monospace" font-size="7.3" fill="${muted}">EMERGENCY: 0-800-UMBRELLA · REF: ARKLAY-98</text>
+
+    <g transform="translate(324, 515) rotate(-11)">
+      <rect x="-54" y="-17" width="108" height="34" rx="3" fill="${paper}" fill-opacity="0.92" stroke="${red}" stroke-width="2"/>
+      <rect x="-50" y="-13" width="100" height="26" rx="2" fill="none" stroke="${red}" stroke-width="0.9"/>
+      <text x="0" y="-1" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="8" font-weight="900" letter-spacing="0.5" fill="${red}">${escapeXml(d.stamp)}</text>
+      <text x="0" y="10" text-anchor="middle" font-family="Consolas, monospace" font-size="6.6" font-weight="700" fill="${red}">${escapeXml(d.date.slice(0, 10))} · CLEARANCE OK</text>
+    </g>
+
+    <!-- 8. BOX SEAM FOLD & TAMPER STRIP -->
+    <rect x="0" y="556" width="400" height="48" fill="url(#hazardV${idSuffix})"/>
+    <rect x="26" y="566" width="348" height="28" rx="2" fill="${darkPanel}" stroke="#FFFFFF" stroke-width="1.2"/>
+    <line x1="0" y1="580" x2="26" y2="580" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <line x1="374" y1="580" x2="400" y2="580" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <text x="200" y="578" text-anchor="middle" font-family="'Microsoft YaHei', Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.2" fill="#FFFFFF">▼ 沿纸箱封口缝弯折密封 · FOLD ALONG BOX SEAM ▼</text>
+    <text x="200" y="590" text-anchor="middle" font-family="Consolas, monospace" font-size="7" letter-spacing="1.5" fill="${isThermal ? '#CCCCCC' : '#FF7B8E'}">TAMPER-EVIDENT PERFORATION LINE · 防拆易碎折线</text>
+
+    <!-- 9. TAMPER-EVIDENT SEAL FLAP -->
+    <rect x="12" y="612" width="376" height="256" fill="${paper}" stroke="${ink}" stroke-width="1.8"/>
+    <rect x="13" y="613" width="374" height="254" fill="url(#voidWatermarkV${idSuffix})"/>
+
+    <rect x="12" y="612" width="376" height="126" fill="${darkPanel}"/>
+    <g stroke="${isThermal ? '#666' : '#555C6B'}" stroke-width="1">
+      <line x1="28" y1="675" x2="46" y2="675"/><line x1="37" y1="666" x2="37" y2="684"/>
+      <line x1="354" y1="675" x2="372" y2="675"/><line x1="363" y1="666" x2="363" y2="684"/>
+    </g>
+
+    <text x="68" y="655" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="1" fill="#A5AEBF">BIO-SECURITY</text>
+    <rect x="30" y="663" width="76" height="20" rx="2" fill="${isThermal ? '#FFFFFF' : red}"/>
+    <text x="68" y="676.5" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="9.5" font-weight="900" fill="${isThermal ? '#111' : '#FFFFFF'}">LEVEL 4</text>
+    <text x="68" y="698" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="8" fill="#C7CDD8">拆封即毁</text>
+
+    <text x="332" y="655" text-anchor="middle" font-family="Consolas, monospace" font-size="8.5" font-weight="700" letter-spacing="1" fill="#A5AEBF">CONTAINMENT</text>
+    <rect x="294" y="663" width="76" height="20" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+    <text x="332" y="676.5" text-anchor="middle" font-family="Consolas, monospace" font-size="8.8" font-weight="700" fill="#FFFFFF">VOID SEAL</text>
+    <text x="332" y="698" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="8" fill="#C7CDD8">生物封签</text>
+
+    <circle cx="200" cy="675" r="52" fill="none" stroke="${isThermal ? '#666' : red}" stroke-width="1.2" stroke-dasharray="4 3"/>
+    ${umbrellaLogoGroup(200, 675, 0.46, isThermal ? "#FFFFFF" : "#C8102E", isThermal ? "#121418" : "#FFFFFF", "#121418", 4.5)}
+
+    <text x="200" y="762" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="18.5" font-weight="900" letter-spacing="2.8" fill="${ink}">UMBRELLA CORPORATION</text>
+    <text x="200" y="779" text-anchor="middle" font-family="Consolas, 'Times New Roman', serif" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="${red}">OUR BUSINESS IS LIFE ITSELF.</text>
+    <text x="200" y="794" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="8.8" font-weight="700" letter-spacing="1.2" fill="${muted}">保护伞公司 · 生物安保防拆封口贴（非授权严禁开启）</text>
+
+    <rect x="20" y="802" width="360" height="16" rx="2" fill="${red}"/>
+    <text x="200" y="813" text-anchor="middle" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.4" fill="#FFFFFF">WARNING: TAMPER-EVIDENT SEAL · 封签破损请立即隔离并通知 U.S.S. 应急处</text>
+
+    ${barcodeMini}
+    <text x="24" y="859" font-family="Consolas, monospace" font-size="8.2" font-weight="700" fill="${ink}">${escapeXml(d.sealId)}</text>
+    <text x="376" y="838" text-anchor="end" font-family="Consolas, monospace" font-size="8" font-weight="700" fill="${ink}">PROPERTY OF UMBRELLA INC.</text>
+    <text x="376" y="850" text-anchor="end" font-family="Consolas, monospace" font-size="7.5" fill="${muted}">RACCOON CITY · ARKLAY DIV.</text>
+    <text x="376" y="861" text-anchor="end" font-family="Consolas, monospace" font-size="7.2" fill="${red}">DO NOT X-RAY / DO NOT INCINERATE</text>
+  </g>
+
+  <path d="M 16,4 H 384 Q 396,4 396,16 V 560 L 386,568 L 396,576 V 584 L 386,592 L 396,600 V 864 Q 396,876 384,876 H 16 Q 4,876 4,864 V 600 L 14,592 L 4,584 V 576 L 14,568 L 4,560 V 16 Q 4,4 16,4 Z" fill="none" stroke="#CBD2DF" stroke-width="1"/>
+</svg>`;
+    }
+
+    function buildHorizontalSvg(d, isThermal, idSuffix = "") {
+      const ink = "#111317";
+      const red = isThermal ? "#111317" : "#C8102E";
+      const softRedBg = isThermal ? "#EFEFEF" : "#FDF2F4";
+      const darkPanel = "#121418";
+      const muted = "#4E5563";
+      const paper = "#FFFFFF";
+      const hazardA = red;
+      const hazardB = isThermal ? "#FFFFFF" : "#121418";
+
+      const barcodeLeft = generateBarcodeRects(d.tracking, 22, 108, 286, 46, ink);
+      const qrRight = generateQrMatrix(`${d.tracking}|${d.sealId}|${d.routing}`, 771, 120, 82, ink);
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="220mm" height="85mm" viewBox="0 0 880 340">
+  <defs>
+    <pattern id="hazardH${idSuffix}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="16" fill="${hazardA}"/>
+      <rect x="8" width="8" height="16" fill="${hazardB}"/>
+    </pattern>
+    <pattern id="voidWatermarkH${idSuffix}" width="120" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <text x="4" y="18" font-family="Consolas, Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="1.2" fill="${isThermal ? '#E6E6E6' : '#F4DADF'}">VOID IF BROKEN · 拆封即毁</text>
+    </pattern>
+    <clipPath id="dieCutH${idSuffix}">
+      <path d="M 16,4 H 420 L 430,14 L 440,4 L 450,14 L 460,4 H 864 Q 876,4 876,16 V 324 Q 876,336 864,336 H 460 L 450,326 L 440,336 L 430,326 L 420,336 H 16 Q 4,336 4,324 V 16 Q 4,4 16,4 Z"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#dieCutH${idSuffix})">
+    <rect x="0" y="0" width="880" height="340" fill="${paper}"/>
+
+    <!-- LEFT WING -->
+    <rect x="12" y="12" width="308" height="316" fill="${paper}" stroke="${ink}" stroke-width="1.6"/>
+    <rect x="12" y="12" width="308" height="38" fill="${darkPanel}"/>
+    <rect x="12" y="47" width="308" height="3" fill="${red}"/>
+    ${umbrellaLogoGroup(31, 30, 0.14, isThermal ? "#FFFFFF" : "#C8102E", isThermal ? "#121418" : "#FFFFFF", "#121418", 5)}
+    <text x="50" y="28" font-family="'Arial Black', Arial, sans-serif" font-size="10.2" font-weight="900" letter-spacing="0.4" fill="#FFFFFF">UMBRELLA EXPRESS</text>
+    <text x="50" y="40" font-family="'Microsoft YaHei', sans-serif" font-size="7.6" fill="#C9D0DC">保护伞冷链特快 · BIO-LOGISTICS</text>
+    <rect x="214" y="19" width="98" height="20" rx="2" fill="${isThermal ? '#FFFFFF' : red}"/>
+    <text x="263" y="32" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="7.8" font-weight="800" fill="${isThermal ? '#111' : '#FFFFFF'}">${escapeXml(d.tier)}</text>
+
+    <rect x="12" y="50" width="308" height="48" fill="${paper}" stroke="${ink}" stroke-width="1.2"/>
+    <text x="20" y="62" font-family="Consolas, monospace" font-size="7.2" font-weight="700" fill="${muted}">ROUTING CODE · 区域分拣码</text>
+    <text x="166" y="90" text-anchor="middle" font-family="'Arial Black', Consolas, monospace" font-size="22" font-weight="900" letter-spacing="1.2" fill="${ink}">${escapeXml(d.routing)}</text>
+
+    <rect x="12" y="98" width="308" height="72" fill="${paper}" stroke="${ink}" stroke-width="1.2"/>
+    ${barcodeLeft}
+    <text x="166" y="165" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.8" fill="${ink}">${escapeXml(d.tracking)}</text>
+
+    <rect x="12" y="170" width="308" height="82" fill="${paper}" stroke="${ink}" stroke-width="1.2"/>
+    <rect x="19" y="179" width="22" height="22" rx="2" fill="${ink}"/>
+    <text x="30" y="194" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">收</text>
+    <text x="48" y="190" font-family="'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="800" fill="${ink}">${escapeXml(d.toName.slice(0, 25))}</text>
+    <text x="48" y="206" font-family="'Microsoft YaHei', sans-serif" font-size="8.4" fill="#2A2F3A">${escapeXml(d.toAddr.slice(0, 26))}</text>
+    <text x="48" y="219" font-family="'Microsoft YaHei', sans-serif" font-size="8.4" fill="#2A2F3A">${escapeXml(d.toAddr.slice(26))}</text>
+    <rect x="19" y="229" width="294" height="16" rx="2" fill="${softRedBg}"/>
+    <text x="25" y="240" font-family="Consolas, 'Microsoft YaHei', monospace" font-size="7.6" font-weight="700" fill="${red}">须核验门禁权限签收 · LEVEL-5 BIOMETRIC AUTH</text>
+
+    <rect x="12" y="252" width="308" height="76" fill="${paper}" stroke="${ink}" stroke-width="1.2"/>
+    <rect x="19" y="261" width="22" height="22" rx="2" fill="none" stroke="${ink}" stroke-width="1.5"/>
+    <text x="30" y="276" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="800" fill="${ink}">寄</text>
+    <text x="48" y="272" font-family="'Microsoft YaHei', sans-serif" font-size="9" font-weight="700" fill="${ink}">${escapeXml(d.fromName.slice(0, 26))}</text>
+    <text x="48" y="288" font-family="'Microsoft YaHei', sans-serif" font-size="8.2" fill="#3B4252">${escapeXml(d.fromAddr.slice(0, 28))}</text>
+    <text x="19" y="317" font-family="Consolas, monospace" font-size="7.8" font-weight="700" fill="${muted}">DATE: ${escapeXml(d.date)}  |  WT: ${escapeXml(d.weight)}</text>
+
+    <!-- CENTER SEAM -->
+    <rect x="328" y="12" width="224" height="316" fill="${darkPanel}"/>
+    <rect x="328" y="12" width="224" height="22" fill="url(#hazardH${idSuffix})"/>
+    <rect x="328" y="306" width="224" height="22" fill="url(#hazardH${idSuffix})"/>
+    <line x1="440" y1="0" x2="440" y2="340" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+    <rect x="352" y="42" width="176" height="18" rx="2" fill="${isThermal ? '#FFFFFF' : red}"/>
+    <text x="440" y="54" text-anchor="middle" font-family="'Microsoft YaHei', Consolas, sans-serif" font-size="8" font-weight="800" letter-spacing="0.8" fill="${isThermal ? '#111' : '#FFFFFF'}">▼ 对准纸箱中缝贴合 · BOX SEAM ▼</text>
+
+    <circle cx="440" cy="148" r="70" fill="none" stroke="${isThermal ? '#666' : red}" stroke-width="1.3" stroke-dasharray="5 3"/>
+    ${umbrellaLogoGroup(440, 148, 0.62, isThermal ? "#FFFFFF" : "#C8102E", isThermal ? "#121418" : "#FFFFFF", "#121418", 4.5)}
+
+    <text x="440" y="242" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="14" font-weight="900" letter-spacing="2" fill="#FFFFFF">UMBRELLA CORP.</text>
+    <text x="440" y="258" text-anchor="middle" font-family="Consolas, serif" font-size="8.2" font-weight="700" letter-spacing="1.4" fill="${isThermal ? '#DDDDDD' : '#FF768A'}">OUR BUSINESS IS LIFE ITSELF.</text>
+    <text x="440" y="275" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="8.5" font-weight="700" fill="#D2D7E2">防拆安全封口贴 · VOID IF BROKEN</text>
+    <text x="440" y="294" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#8C95A6">${escapeXml(d.sealId)}</text>
+
+    <!-- RIGHT WING -->
+    <rect x="560" y="12" width="308" height="316" fill="${paper}" stroke="${ink}" stroke-width="1.6"/>
+    <rect x="561" y="13" width="306" height="314" fill="url(#voidWatermarkH${idSuffix})"/>
+
+    <rect x="560" y="12" width="308" height="38" fill="${red}"/>
+    ${biohazardIcon(584, 31, 0.24, "#FFFFFF", "bioMaskH_top" + idSuffix)}
+    <text x="606" y="29" font-family="'Arial Black', Arial, sans-serif" font-size="12" font-weight="900" letter-spacing="1" fill="#FFFFFF">BIOHAZARD CONTAINMENT</text>
+    <text x="606" y="42" font-family="'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="700" fill="#FFE8EC">生物危害隔离封装 · 拆封即毁 · 严禁私拆</text>
+
+    <rect x="568" y="58" width="142" height="48" rx="2" fill="${paper}" stroke="${ink}" stroke-width="1.2"/>
+    <text x="576" y="72" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="${muted}">温控要求 TEMP</text>
+    <text x="576" y="93" font-family="'Microsoft YaHei', Consolas, sans-serif" font-size="9.8" font-weight="800" fill="${ink}">${escapeXml(d.temp)}</text>
+
+    <rect x="718" y="58" width="142" height="48" rx="2" fill="${paper}" stroke="${ink}" stroke-width="1.2"/>
+    <text x="726" y="72" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="${muted}">生物安全等级</text>
+    <text x="726" y="93" font-family="'Arial Black', sans-serif" font-size="9.8" font-weight="900" fill="${red}">${escapeXml(d.bsl)}</text>
+
+    <rect x="568" y="114" width="190" height="98" rx="2" fill="${paper}" stroke="${ink}" stroke-width="1.2"/>
+    <text x="576" y="129" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="${muted}">托寄物 DECLARED CONTENTS</text>
+    <text x="576" y="147" font-family="'Microsoft YaHei', sans-serif" font-size="8.8" font-weight="700" fill="${ink}">${escapeXml(d.contents.slice(0, 17))}</text>
+    <text x="576" y="163" font-family="'Microsoft YaHei', sans-serif" font-size="8.8" font-weight="700" fill="${ink}">${escapeXml(d.contents.slice(17))}</text>
+    ${handlingIconsRow(576, 176, ink, red, "H" + idSuffix)}
+
+    <rect x="764" y="114" width="96" height="98" rx="2" fill="${paper}" stroke="${ink}" stroke-width="1.2"/>
+    ${qrRight}
+    <text x="812" y="209" text-anchor="middle" font-family="Consolas, monospace" font-size="7" font-weight="700" fill="${ink}">U-NET VERIFY</text>
+
+    <rect x="568" y="220" width="292" height="100" rx="2" fill="${paper}" stroke="${ink}" stroke-width="1.2"/>
+    <text x="576" y="238" font-family="'Microsoft YaHei', sans-serif" font-size="8.2" font-weight="700" fill="${ink}">封签核验: [ ] 完好  [ ] 破损报警</text>
+    <text x="576" y="256" font-family="'Microsoft YaHei', sans-serif" font-size="8" fill="${muted}">护送签收: ________________</text>
+    <text x="576" y="275" font-family="Consolas, monospace" font-size="7.1" fill="${muted}">HOTLINE: 0-800-UMBRELLA · RC-98</text>
+    <rect x="574" y="294" width="280" height="18" rx="2" fill="${darkPanel}"/>
+    <text x="714" y="306" text-anchor="middle" font-family="Consolas, 'Microsoft YaHei', sans-serif" font-size="7.5" font-weight="700" fill="#FFFFFF">非保护伞安保部 (U.S.S.) 授权严禁拆封 · DO NOT TAMPER</text>
+
+    <g transform="translate(804, 258) rotate(-10)">
+      <rect x="-48" y="-15" width="96" height="30" rx="3" fill="${paper}" fill-opacity="0.94" stroke="${red}" stroke-width="1.8"/>
+      <text x="0" y="-1" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-size="7.3" font-weight="900" fill="${red}">${escapeXml(d.stamp)}</text>
+      <text x="0" y="9" text-anchor="middle" font-family="Consolas, monospace" font-size="6.4" font-weight="700" fill="${red}">${escapeXml(d.date.slice(0, 10))}</text>
+    </g>
+  </g>
+
+  <path d="M 16,4 H 420 L 430,14 L 440,4 L 450,14 L 460,4 H 864 Q 876,4 876,16 V 324 Q 876,336 864,336 H 460 L 450,326 L 440,336 L 430,326 L 420,336 H 16 Q 4,336 4,324 V 16 Q 4,4 16,4 Z" fill="none" stroke="#CBD2DF" stroke-width="1"/>
+</svg>`;
+    }
+
+    function getCurrentSvg(idSuffix = "") {
+      const isThermal = state.color === "thermal";
+      return state.layout === "vertical"
+        ? buildVerticalSvg(state.data, isThermal, idSuffix)
+        : buildHorizontalSvg(state.data, isThermal, idSuffix);
+    }
+
+    function syncInputs() {
+      const map = ["routing","tier","tracking","sealId","toName","toAddr","fromName","fromAddr","temp","bsl","weight","date","contents","stamp"];
+      map.forEach(k => {
+        const el = document.getElementById("f_" + k);
+        if (el) el.value = state.data[k] || "";
+      });
+    }
+
+    function render() {
+      const svgStr = getCurrentSvg("");
+      const shell = document.getElementById("previewShell");
+      const mockupStage = document.getElementById("mockupStage");
+
+      shell.innerHTML = svgStr;
+      const svgEl = shell.querySelector("svg");
+      if (state.layout === "vertical") {
+        svgEl.style.width = "400px";
+        svgEl.style.height = "880px";
+        document.documentElement.style.setProperty("--print-w", "100mm");
+        document.documentElement.style.setProperty("--print-h", "220mm");
+        document.getElementById("metaDim").textContent = "100 × 220 mm";
+        document.getElementById("metaSeam").textContent = "Y = 145 mm (顶盖+前折)";
+      } else {
+        svgEl.style.width = "880px";
+        svgEl.style.height = "340px";
+        document.documentElement.style.setProperty("--print-w", "220mm");
+        document.documentElement.style.setProperty("--print-h", "85mm");
+        document.getElementById("metaDim").textContent = "220 × 85 mm";
+        document.getElementById("metaSeam").textContent = "X = 110 mm (居中跨缝)";
+      }
+
+      // Always keep 3D mockup synced using the vertical fold-over version
+      const isThermal = state.color === "thermal";
+      document.getElementById("mockupTop").innerHTML = buildVerticalSvg(state.data, isThermal, "_m1");
+      document.getElementById("mockupFront").innerHTML = buildVerticalSvg(state.data, isThermal, "_m2");
+
+      if (state.view === "flat") {
+        shell.style.display = "block";
+        mockupStage.classList.remove("active");
+      } else {
+        shell.style.display = "none";
+        mockupStage.classList.add("active");
+      }
+    }
+
+    document.querySelectorAll("[data-layout]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-layout]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.layout = btn.dataset.layout;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-color]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-color]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.color = btn.dataset.color;
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.preset = btn.dataset.preset;
+        state.data = { ...PRESETS[state.preset] };
+        syncInputs();
+        render();
+      });
+    });
+
+    document.querySelectorAll("[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-view]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        render();
+      });
+    });
+
+    document.getElementById("angleRange").addEventListener("input", (e) => {
+      document.getElementById("boxScene").style.transform = `rotateX(52deg) rotateZ(${e.target.value}deg)`;
+    });
+
+    ["routing","tier","tracking","sealId","toName","toAddr","fromName","fromAddr","temp","bsl","weight","date","contents","stamp"].forEach(k => {
+      const el = document.getElementById("f_" + k);
+      el.addEventListener("input", () => {
+        state.data[k] = el.value;
+        render();
+      });
+    });
+
+    document.getElementById("btnDownloadSvg").addEventListener("click", () => {
+      const svgStr = getCurrentSvg("");
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `umbrella-seal-${state.layout}-${state.preset}.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnDownloadPng").addEventListener("click", () => {
+      const svgStr = getCurrentSvg("");
+      const w = state.layout === "vertical" ? 1181 : 2598;
+      const h = state.layout === "vertical" ? 2598 : 1004;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        const pngUrl = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = pngUrl;
+        a.download = `umbrella-seal-${state.layout}-${state.preset}-300dpi.png`;
+        a.click();
+      };
+      img.src = url;
+    });
+
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    syncInputs();
+    render();
+  </script>
+</body>
+</html>
